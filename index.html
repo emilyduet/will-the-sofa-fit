@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<!-- EmilyDuet:start -->
+<!--
+  沙發搬得進去嗎（Claude Opus 5.6 製作）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/will-the-sofa-fit/
+  專案：https://github.com/emilyduet/will-the-sofa-fit
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/will-the-sofa-fit/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "沙發搬得進去嗎（Claude Opus 5.6 製作）", "url": "https://emilyduet.github.io/will-the-sofa-fit/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/will-the-sofa-fit"}</script>
+<!-- EmilyDuet:end -->
+
+<meta name="description" content="輸入家具和你家的尺寸，馬上知道進不進得了房門、轉不轉得過走廊、塞不塞得進電梯，還會演一次怎麼搬，並告訴你最大可以買到幾公分。另外有 7 關「自己搬搬看」小遊戲。"><meta property="og:title" content="沙發搬得進去嗎｜買沙發、冰箱、床墊之前，先在手機上試搬一次"><meta property="og:description" content="輸入家具和你家的尺寸，馬上知道進不進得了房門、轉不轉得過走廊、塞不塞得進電梯，還會演一次怎麼搬，並告訴你最大可以買到幾公分。另外有 7 關「自己搬搬看」小遊戲。"><meta property="og:image" content="https://emilyduet.github.io/will-the-sofa-fit/media/fit.jpg"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3e8d3"><title>沙發搬得進去嗎（搬家試算）</title><meta name="description" content="買沙發、冰箱、床墊之前，先在手機上試搬一次。">
+<style>
+/* 老公寓的漆牆：上半米白、下半墨綠，中間一條線。拉桿是黃色捲尺。 */
+html:root{--ac:#c8452c;--ink:#1d3a31;--panel:#fff6e3;--green:#1f5a4a;--deep:#153f34;--cream:#fff6e3;--tape:#f6c22f;--ok:#17774b;--mid:#a85f00;--no:#c22f1c;--sheet:340px;--nav:62px;--side:0px}
+html body{background:#f3e8d3;color:var(--ink)}
+*{box-sizing:border-box}
+button,input,select,textarea{font-family:inherit}
+#k-mute.k-btn{background:rgba(255,246,227,.9);color:var(--ink);box-shadow:0 1px 0 rgba(29,58,49,.25)}
+#k-toast#k-toast{color:var(--no);text-shadow:0 2px 0 #fff6e3,0 0 18px #fff6e3;font-size:clamp(28px,7vw,46px)}
+#verdict{position:fixed;z-index:8;left:20px;top:max(14px,env(safe-area-inset-top));right:76px;pointer-events:none}
+#verdict h1{margin:0;font-weight:900;font-size:25px;line-height:1.22;letter-spacing:.01em}
+#verdict h1 b{display:block;font-size:28px}
+#verdict p{margin:4px 0 0;font-size:16px;line-height:1.45;font-weight:600;max-width:30em}
+#verdict h1,#verdict p,#hud h1,#hud p{text-shadow:0 0 5px #f3e8d3,0 0 5px #f3e8d3,0 0 9px #f3e8d3,0 0 14px #f3e8d3}
+#verdict.ok h1{color:var(--ok)}#verdict.mid h1{color:var(--mid)}#verdict.no h1{color:var(--no)}
+#sheet{position:fixed;z-index:10;left:0;right:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));height:var(--sheet);background:var(--green);color:var(--cream);border-top:5px solid var(--deep);box-shadow:0 -4px 0 #d9c79f;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#6fa28f transparent}
+#body{padding:12px 24px 22px;max-width:640px;margin:0 auto}
+#title{display:none}
+#nav{position:fixed;z-index:11;left:0;right:0;bottom:0;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--deep);display:grid;grid-template-columns:repeat(6,1fr)}
+#nav button{border:0;background:none;color:#cfe3d8;padding:4px 0 5px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation;position:relative}
+#nav button[aria-selected=true]{color:var(--deep);background:var(--tape)}
+#nav i{font-style:normal;font-size:12px;font-weight:800;line-height:1.1;min-height:14px;white-space:nowrap}
+#nav .ok i{color:#93e6b1}#nav .mid i{color:#ffd05e}#nav .no i{color:#ffa08c}#nav button[aria-selected=true] i{color:inherit}
+h2{font-size:19px;margin:2px 0 8px;font-weight:900;letter-spacing:.02em}h3{font-size:17px;margin:20px 0 6px;font-weight:900;color:#ffe08a}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}
+.kinds button{min-height:58px;border:2px solid transparent;border-radius:8px;background:var(--deep);color:var(--cream);font-size:14px;font-weight:700;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;touch-action:manipulation}
+.kinds svg{width:30px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.kinds button.on{border-color:var(--tape);color:#ffe08a}
+.pre{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;margin:0 0 8px}
+.pre button{min-height:46px;border:2px solid transparent;border-radius:8px;background:var(--deep);color:var(--cream);font-size:15px;font-weight:700;line-height:1.2;padding:3px 2px;cursor:pointer;touch-action:manipulation}.pre button small{display:block;font-size:12px;font-weight:600;color:#b9d6c9}.pre button.on{border-color:var(--tape)}
+.row{display:grid;grid-template-columns:68px 82px 1fr;gap:10px;align-items:center;min-height:52px}
+.row label{font-size:16px;font-weight:800;line-height:1.15}.row label small{display:block;font-size:12px;font-weight:600;color:#b9d6c9}
+.row input[type=text]{width:100%;height:44px;border:0;border-radius:7px;background:var(--cream);color:var(--ink);font-size:20px;font-weight:800;text-align:center;padding:0 4px;-webkit-user-select:text;user-select:text}
+.row input[type=text]:focus{outline:3px solid var(--tape)}.row.bad input[type=text]{outline:3px solid #ff8a70}
+.row .msg{grid-column:1/-1;margin:-2px 0 6px;font-size:15px;font-weight:700;color:#ffd9a0;line-height:1.35}.row .msg:empty{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:46px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:24px;border-radius:3px;background:repeating-linear-gradient(90deg,#5b4300 0 1.5px,transparent 1.5px 40px) 0 0/100% 15px no-repeat,repeating-linear-gradient(90deg,#8a6a10 0 1px,transparent 1px 8px) 0 0/100% 8px no-repeat,var(--tape);box-shadow:inset 0 -3px 0 #d79f17}
+input[type=range]::-moz-range-track{height:24px;border-radius:3px;background:repeating-linear-gradient(90deg,#8a6a10 0 1px,transparent 1px 8px) 0 0/100% 9px no-repeat,var(--tape);box-shadow:inset 0 -3px 0 #d79f17}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:40px;margin-top:-8px;border-radius:6px;border:3px solid var(--cream);background:var(--ac);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:22px;height:36px;border-radius:6px;border:3px solid var(--cream);background:var(--ac)}
+input[type=range]:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;border:0;background:none;color:var(--cream);font-size:19px;font-weight:900;padding:0;margin:0 0 6px;cursor:pointer;text-align:left}
+.sw span{flex:none;width:74px;height:36px;border-radius:18px;background:#0f2f27;position:relative;font-size:14px;line-height:36px;padding:0 0 0 36px;color:#b9d6c9}.sw span:after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#8fb3a5}
+.sw[aria-checked=true] span{background:var(--tape);color:var(--deep);padding:0 0 0 14px}.sw[aria-checked=true] span:after{left:42px;background:var(--deep)}
+.off{opacity:.45}
+.tip{font-size:15px;line-height:1.55;margin:4px 0;color:#d5e8de}
+.gates{list-style:none;margin:0 0 6px;padding:0}.gates li{border-bottom:1px solid #3d7665}.gates button{width:100%;min-height:54px;border:0;background:none;color:var(--cream);display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;text-align:left;font-size:16px;font-weight:700;padding:6px 0;cursor:pointer;line-height:1.35}.gates b{font-size:17px}.gates em{font-style:normal;font-size:17px;font-weight:900}.gates .ok em{color:#93e6b1}.gates .mid em{color:#ffd05e}.gates .no em{color:#ffa08c}
+.todo{margin:0;padding:0 0 0 1.2em;font-size:17px;line-height:1.55}.todo li{margin:5px 0}
+.max{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}.max button{border:0;border-radius:8px;background:var(--cream);color:var(--ink);min-height:74px;padding:6px 4px;font-size:14px;font-weight:700;cursor:pointer;line-height:1.3}.max b{display:block;font-size:25px;font-weight:900;line-height:1.15}.max button:disabled{opacity:.6;cursor:default}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}.act button,.wide{min-height:50px;border:0;border-radius:9px;background:var(--tape);color:var(--deep);font-size:17px;font-weight:900;cursor:pointer;touch-action:manipulation}.act button.sub{background:var(--deep);color:var(--cream)}.wide{width:100%;margin-top:10px}
+textarea.copy{width:100%;height:120px;margin-top:8px;font-size:16px;border-radius:8px;border:0;padding:8px;-webkit-user-select:text;user-select:text}
+#play{position:fixed;z-index:9;left:26px;right:16px;bottom:calc(var(--sheet) + var(--nav) + env(safe-area-inset-bottom) + 8px);display:flex;gap:10px;align-items:center}
+#play button{flex:none;min-height:44px;min-width:104px;border:0;border-radius:22px;background:var(--ink);color:var(--cream);font-size:16px;font-weight:800;padding:0 16px;cursor:pointer;touch-action:manipulation}
+#play .bar{position:relative;flex:1}#play .bar i{position:absolute;top:50%;width:4px;height:18px;margin:-9px 0 0 -2px;background:var(--no);border-radius:2px;pointer-events:none}
+#play input[type=range]::-webkit-slider-runnable-track{height:6px;background:rgba(29,58,49,.32);box-shadow:none}#play input[type=range]::-webkit-slider-thumb{width:20px;height:28px;margin-top:-11px;background:var(--tape);border-color:var(--ink)}
+#play input[type=range]::-moz-range-track{height:6px;background:rgba(29,58,49,.32);box-shadow:none}
+.tag{position:fixed;left:0;top:0;z-index:7;pointer-events:none;background:var(--tape);color:#2a2000;font-size:19px;font-weight:900;line-height:1;padding:7px 10px 8px;border-radius:4px;white-space:nowrap;box-shadow:0 2px 0 rgba(80,55,0,.4);opacity:0}
+.tag.no{background:var(--no);color:#fff6e3;box-shadow:0 2px 0 #6d1409}.tag.sm{font-size:16px;padding:5px 8px 6px}
+.lead{position:fixed;left:0;top:0;z-index:6;height:3px;background:#2a2000;transform-origin:0 50%;pointer-events:none;opacity:0}
+#hud{position:fixed;z-index:8;left:20px;right:76px;top:max(14px,env(safe-area-inset-top));pointer-events:none;display:none}#hud h1{margin:0;font-size:24px;font-weight:900}#hud p{margin:2px 0 0;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:5px;margin:0 0 8px}.lv button{min-height:50px;border:2px solid transparent;border-radius:8px;background:var(--deep);color:var(--cream);font-size:18px;font-weight:900;padding:2px 0;cursor:pointer;line-height:1.1}.lv button small{display:block;font-size:12px;color:#ffe08a;min-height:13px}.lv button.on{background:var(--tape);color:var(--deep)}.lv button.on small{color:inherit}
+body.game #verdict,body.game #play{display:none}body.game #hud{display:block}body.game{--sheet:176px}
+html body.game{--sheet:176px}
+@media(max-height:700px) and (max-width:859px){html:root{--sheet:290px}#verdict h1 b{font-size:27px}#verdict h1{font-size:22px}}
+@media(min-width:860px){html:root{--side:430px;--sheet:auto}html body.game{--sheet:auto}
+ #sheet{left:auto;right:0;top:0;bottom:var(--nav);width:var(--side);height:auto;border-top:0;border-left:5px solid var(--deep);box-shadow:-4px 0 0 #d9c79f}
+ #nav{left:auto;width:var(--side)}#body{padding-top:0}#title{display:flex;align-items:center;height:70px;margin:0 -24px 6px;padding:0 90px 0 24px;font-size:24px;font-weight:900;position:sticky;top:0;z-index:3;background:var(--green)}#k-toast#k-toast{left:calc((100vw - var(--side))/2)}
+ #verdict,#hud{left:44px;top:30px;right:calc(var(--side) + 30px)}#verdict h1{font-size:34px}#verdict h1 b{font-size:50px}#verdict p{font-size:19px}
+ #play{left:44px;right:calc(var(--side) + 40px);bottom:22px}.tag{font-size:23px}.tag.sm{font-size:18px}#hud h1{font-size:34px}#hud p{font-size:26px}
+ #k-mute.k-btn{right:18px}}
+#dot{position:fixed;left:0;top:0;width:44px;height:44px;border-radius:50%;background:rgba(200,69,44,.35);border:3px solid #fff6e3;box-shadow:0 0 0 2px rgba(29,58,49,.6);z-index:29;pointer-events:none;opacity:0}
+body #k-panel{background:rgba(21,63,52,.55)}body #k-panel p{color:var(--ink);font-size:22px;font-weight:700}body #k-panel h2{color:var(--ok)}
+</style></head><body>
+<header id="verdict" class="ok" aria-live="polite"><h1></h1><p></p></header>
+<div id="hud"><h1></h1><p></p></div>
+<div id="play"><button type="button" id="bPlay">演一次</button><div class="bar"><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="拉著看過程"><i></i></div></div>
+<section id="sheet" aria-label="設定"><div id="body"></div></section>
+<nav id="nav" role="tablist"></nav>
+<script id="calc">
+/* ═════════ 計算（純函式，單位都是公分，不碰畫面）═════════
+   window.__sofa.door(家具, 門, 預留=0)      門   ＝{w:門寬, h:門高, front:門前深度, back:門後深度}
+   window.__sofa.corner(家具, 走廊, 預留=0)  走廊 ＝{a:第一段寬, b:第二段寬, h:天花板高}
+   window.__sofa.elevator(家具, 電梯, 預留=0) 電梯＝{dw:門寬, dh:門高, w:車廂寬, d:車廂深, h:車廂高}
+   家具＝{w:寬, d:深, h:高}。也可以用中文欄位（寬、深、高、門寬、門高、門前、門後、走廊一、走廊二、天花板、車廂寬、車廂深、車廂高）或陣列。
+   回傳 {ok, 剩幾公分, 怎麼搬, …}。剩幾公分＝整段路最窄的地方，兩邊空隙加起來；負的就是還差幾公分。
+   ok＝剩幾公分 ≥ 預留。沒寫的深度當成沒有限制；牆厚 t 預設 10、門外天花板 hall 預設 240（只有斜著進去時才用到）。 */
+(()=>{'use strict';
+const INF=1e6,RAD=Math.PI/180,{min,max,abs,cos,sin,floor,round}=Math;
+const lim=(x,a,b)=>x<a?a:x>b?b:x;
+
+/* 1. 長方形 L×W 在 A×B 的長方形裡，轉哪個角度剩最多（斜放） */
+function rectIn(L,W,A,B){const f=p=>{const c=cos(p),s=sin(p);return min(A-L*c-W*s,B-L*s-W*c)};let bp=0,bs=-INF;for(let i=0;i<=180;i++){const v=f(i*.5*RAD);if(v>bs+1e-9){bs=v;bp=i*.5*RAD}}
+ let a=max(0,bp-.5*RAD),b=min(90*RAD,bp+.5*RAD);for(let i=0;i<46;i++){const x=a+(b-a)*.382,y=a+(b-a)*.618;f(x)<f(y)?a=x:b=y}const m=(a+b)/2;return f(m)>bs+1e-7?{s:f(m),p:m}:{s:bs,p:bp}}
+
+/* 2. 直角走廊（平面圖）：第一段沿 x 方向、寬 a（0≤y≤a）；第二段沿 y 方向、寬 b（0≤x≤b）；內牆角在 (b,a)。
+   每個角度都把家具塞到外牆角，如果這樣還碰到內牆角，這個角度就過不了。沿著角度走一圈，找「最窄處最寬」的轉法。 */
+const cSlack=(psi,L,W,a,b)=>{let p=psi%180;if(p<0)p+=180;let l=L,w=W;if(p>90){p-=90;l=W;w=L}const c=cos(p*RAD),s=sin(p*RAD);return max(b-l*c-w*s,a-l*s-w*c,b*s+a*c-l*s*c-w)};
+const NC=720,DC=180/NC,cS=new Float64Array(NC),cA=new Float64Array(NC),cB=new Float64Array(NC),cF=new Float64Array(NC),cI=new Int32Array(NC);
+const TR=Array.from({length:NC},(_,i)=>{const p=i*DC*RAD;return[abs(cos(p)),abs(sin(p))]});
+function cornerPlan(L,W,a,b){for(let i=0;i<NC;i++){const[c,s]=TR[i];cA[i]=a-L*s-W*c;cB[i]=b-L*c-W*s;cS[i]=cSlack(i*DC,L,W,a,b)}
+ let best=-INF,from=0,to=0,dir=1;for(const d of[1,-1]){cF.fill(-INF);let f=-INF,st=0;for(let k=0;k<2*NC;k++){const i=(((d*k)%NC)+NC)%NC;f=min(f,cS[i]);if(cA[i]>f+1e-9){f=cA[i];st=i}if(f>cF[i]){cF[i]=f;cI[i]=st}}
+  for(let i=0;i<NC;i++){const v=min(cF[i],cB[i]);if(v>best+1e-6){best=v;to=i;from=cI[i];dir=d}}}
+ // 沿著選好的轉法，把最窄的角度找到更細
+ let n=(((to-from)*dir)%NC+NC)%NC,s=min(cA[from],cB[to]),at=cA[from]<cB[to]?0:n;for(let k=0;k<=n;k++){const i=(((from+dir*k)%NC)+NC)%NC;if(cS[i]<best+1.5){let x=k-1,y=k+1;x=max(0,x);y=min(n,y);for(let j=0;j<26;j++){const p=x+(y-x)*.382,q=x+(y-x)*.618;cSlack((from+dir*p)*DC,L,W,a,b)<cSlack((from+dir*q)*DC,L,W,a,b)?y=q:x=p}const m=(x+y)/2,v=cSlack((from+dir*m)*DC,L,W,a,b);if(v<s-1e-7){s=v;at=m}}}
+ return{s,from:from*DC,turn:n*DC*dir,at:n?at/n:0}}
+
+/* 3. 穿過一個洞（門）：長方形 L×W，角度 θ 和前進量 k 一格一格試。
+   門前深 f、門後深 r、牆厚 t；F、G、B＝門前、門洞、門後左右（或上下）的範圍。
+   平面圖用它算「轉進門」，側面圖用它算「立起來斜著進門」（範圍下緣就是地板 0）。 */
+function gapFn(L,W,e){const l=L/2,w=W/2,o={s:0,lo:0,hi:0,S:0,hv:0,by:0,hw:0,hq:0};return(th,k)=>{const q0=sin(th),c=q0<0?-cos(th):cos(th),s=abs(q0),ac=abs(c),sg=c<0?-1:1,hv=l*s+w*ac,Y=2*hv,S=k*(Y+e.t),cv=S-hv,vR=sg*l*s-w*c;
+  const uR=v=>min(ac>1e-9?(l-v*s*sg)/ac:INF,s>1e-9?(w+v*c)/s:INF);let lo=-INF,hi=INF;
+  const band=(v1,v2,R)=>{const p=max(v1-cv,-hv),q=min(v2-cv,hv);if(q-p<1e-7)return;const z=lim(vR,p,q),x=R[1]-uR(z);if(x<hi){hi=x;o.hw=R[1];o.hq=z+cv}lo=max(lo,R[0]+uR(-lim(-vR,p,q)))};
+  band(-INF,0,e.F);band(0,e.t,e.G);band(e.t,INF,e.B);const fr=S<Y?e.f-(Y-S):INF,ba=S>e.t?e.r-(S-e.t):INF;let g=hi-lo;o.by=0;if(fr<g){g=fr;o.by=1}if(ba<g){g=ba;o.by=2}o.s=min(g,INF);o.lo=lo;o.hi=hi;o.S=S;o.hv=hv;return o}}
+const hK=new Float64Array(900000),hV=new Int32Array(900000);let hn=0;
+const push=(k,v)=>{let i=hn++;while(i){const p=(i-1)>>1;if(hK[p]>=k)break;hK[i]=hK[p];hV[i]=hV[p];i=p}hK[i]=k;hV[i]=v};
+const pop=()=>{const r=hV[0],k=hK[--hn],v=hV[hn];let i=0;for(;;){let c=2*i+1;if(c>=hn)break;if(c+1<hn&&hK[c+1]>hK[c])c++;if(hK[c]<=k)break;hK[i]=hK[c];hV[i]=hV[c];i=c}hK[i]=k;hV[i]=v;return r};
+// 找一條從「全部在門前」到「全部在門後」的路，讓路上最窄的地方盡量寬
+function flood(fn,n,m,sym,mask,thr){const N=sym?n+1:n,A=(sym?90:180)*RAD/n,M=m+1,sl=new Float32Array(N*M).fill(NaN),prev=new Int32Array(N*M).fill(-2),key=new Float32Array(N*M);
+ const val=(i,j)=>{const q=i*M+j;let v=sl[q];if(v!==v){v=mask&&!mask[q]?-INF:fn(i*A,j/m).s;sl[q]=v}return v};
+ const back=g=>{const P=[];for(let q=g;q>=0;q=prev[q])P.push([floor(q/M),q%M]);return P.reverse()};
+ const nb=(q,f)=>{const i=floor(q/M),j=q%M;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){if(!a&&!b)continue;let x=i+a,y=j+b;if(y<0||y>m)continue;if(sym){if(x<0||x>n)continue}else x=(x+N)%N;f(x*M+y,x,y,a,b)}};
+ hn=0;
+ if(thr===undefined){for(let i=0;i<N;i++){const v=val(i,0);if(v>-INF){prev[i*M]=-1;key[i*M]=v;push(v,i*M)}}while(hn){const k=hK[0],q=pop();if(q%M===m)return{s:k,P:back(q),A,m};nb(q,(z,x,y)=>{if(prev[z]!==-2)return;const v=val(x,y);if(v<=-INF)return;prev[z]=q;push(min(k,v),z)})}return{s:-INF,P:[],A,m}}
+ // 第二遍：在「夠寬」的格子裡找最短、最不貼牆的路，示範動畫才會順
+ const D=new Float64Array(N*M).fill(Infinity);for(let i=0;i<N;i++)if(val(i,0)>=thr){D[i*M]=0;prev[i*M]=-1;push(0,i*M)}
+ while(hn){const d=-hK[0],q=pop();if(d>D[q]+1e-9)continue;if(q%M===m)return{s:0,P:back(q),A,m};nb(q,(z,x,y,a,b)=>{const v=val(x,y);if(v<thr)return;const w=(Math.hypot(a*A*1.4,b/m*3)+.004)*(1+1.5*Math.exp(-max(0,v-thr)/4))*(v<0?60:1),t=d+w;if(t<D[z]-1e-9){D[z]=t;prev[z]=q;if(hn<899000)push(-t,z)}})}return null}
+function gapSolve(L,W,e,o={}){const fn=gapFn(L,W,e),n0=e.sym?45:90,m0=56,a=flood(fn,n0,m0,e.sym);if(!a.P.length)return{s:-INF};if(o.need!==undefined&&(a.s>o.need+3||a.s<o.need-6))return{s:a.s};
+ // 沿著粗的路，放大 6 倍再找一次
+ const K=10,n=n0*K,m=m0*K,N=e.sym?n+1:n,M=m+1,mask=new Uint8Array(N*M),r=K+3;for(const[i,j]of a.P)for(let x=i*K-r;x<=i*K+r;x++){let X=x;if(e.sym){if(x<0||x>n)continue}else X=(x+N)%N;for(let y=max(0,j*K-r);y<=min(m,j*K+r);y++)mask[X*M+y]=1}
+ const b=flood(fn,n,m,e.sym,mask);let P=b.P,A=b.A;if(!P.length)return{s:a.s};if(o.path){const c=flood(fn,n,m,e.sym,mask,b.s-.04);if(c)P=c.P}
+ // 角度接成連續的，再檢查兩格中間
+ const Q=[];let last=null;for(const[i,j]of P){let t=i*A;if(last!==null)while(t-last>Math.PI/2)t-=Math.PI;if(last!==null)while(last-t>Math.PI/2)t+=Math.PI;last=t;Q.push([t,j/m])}
+ if(o.path){const ok=min(b.s-.06,INF);for(let g=0;g<90;g++)for(let i=1;i<Q.length-1;i++){const x=(Q[i-1][0]+Q[i][0]+Q[i+1][0])/3,y=(Q[i-1][1]+Q[i][1]+Q[i+1][1])/3;if(fn(x,y).s>=ok&&fn((x+Q[i-1][0])/2,(y+Q[i-1][1])/2).s>=ok&&fn((x+Q[i+1][0])/2,(y+Q[i+1][1])/2).s>=ok){Q[i][0]=x;Q[i][1]=y}}}
+ let s=b.s;for(let i=1;i<Q.length;i++)for(const h of[.25,.5,.75])s=min(s,fn(Q[i-1][0]+(Q[i][0]-Q[i-1][0])*h,Q[i-1][1]+(Q[i][1]-Q[i-1][1])*h).s);
+ return{s,Q}}
+
+/* 4. 讀輸入：英文、中文欄位或陣列都可以 */
+const pick=(o,ks,d)=>{if(o==null)return d;for(const k of ks)if(o[k]!==undefined&&o[k]!==null&&o[k]!==''){const v=Number(o[k]);return v}return d};
+const okN=v=>typeof v==='number'&&v>0&&v===v;
+const cap=v=>min(v,INF);
+const itemOf=i=>Array.isArray(i)?{w:+i[0],d:+i[1],h:+i[2]}:{w:pick(i,['w','寬','width','L','長'],NaN),d:pick(i,['d','深','depth'],NaN),h:pick(i,['h','高','height'],NaN)};
+const doorOf=r=>{if(Array.isArray(r))r={w:r[0],h:r[1],front:r[2],back:r[3]};return{w:pick(r,['w','門寬','dw','width'],NaN),h:pick(r,['h','門高','dh','height'],NaN),f:pick(r,['front','f','門前','走道'],INF),r:pick(r,['back','r','門後'],INF),t:pick(r,['t','牆厚'],10),hall:pick(r,['hall','天花板'],240)}};
+const cornOf=r=>{if(Array.isArray(r))r={a:r[0],b:r[1],h:r[2]};return{a:pick(r,['a','走廊一','w1'],NaN),b:pick(r,['b','走廊二','w2'],NaN),h:pick(r,['h','天花板','ceiling','c'],INF)}};
+const elevOf=r=>{if(Array.isArray(r))r={dw:r[0],dh:r[1],w:r[2],d:r[3],h:r[4]};return{dw:pick(r,['dw','門寬','doorW'],NaN),dh:pick(r,['dh','門高','doorH'],NaN),w:pick(r,['w','車廂寬','cw'],NaN),d:pick(r,['d','車廂深','cd'],NaN),h:pick(r,['h','車廂高','ch'],NaN),t:pick(r,['t','牆厚'],10),hall:pick(r,['hall','天花板'],240)}};
+const bad=(...v)=>v.some(x=>!okN(x));
+const BAD={ok:false,剩幾公分:null,怎麼搬:'尺寸要填大於 0 的數字',錯誤:true};
+
+/* 5. 三種擺法：哪一邊朝上。順序＝先試平常的樣子 */
+const AX=['h','d','w'];
+const others=v=>['w','d','h'].filter(k=>k!==v);
+const nameV=(it,v)=>v==='h'?'正著搬':it[v]>=max(it.w,it.d,it.h)-1e-9?'立起來搬':v==='d'?'往後躺著搬':'側躺著搬';
+const LS=(it,v)=>{const[p,q]=others(v);return it[p]>=it[q]?[p,q]:[q,p]};   // [長邊, 短邊] 的名字
+const fin=(C,pad,all)=>{let b=null;for(const c of C)if(!b||c.s>b.s+.01)b=c;const s=b.s,r=floor(s*100+1e-4)/100;const o={ok:s>=pad-1e-6,剩幾公分:r,怎麼搬:b.how,left:r,how:b.how,緊:s>=pad-1e-6&&s<pad+3,最窄處:b.where,pose:b};if(all)o.全部=C.slice().sort((x,y)=>y.s-x.s);return o};
+const enough=(C,o)=>o.need!==undefined&&C.length&&C[C.length-1].s>=o.need;
+
+const vHow=g=>{if(!g.Q)return'立起來，斜斜的推進門';const t=g.Q.reduce((a,[th,k])=>k>.15&&k<.85?a+cos(th)*Math.sin(th):a,0);return t>=0?'立起來，上面先斜斜伸進門，再推下面':'立起來，下面先進門，上面斜斜跟進去'};
+/* 6. 房門 */
+function doorC(it,R,o={}){const C=[];let best=-INF;const add=c=>{C.push(c);best=max(best,c.s)},skip=ub=>!o.all&&ub<=best+.01;
+ for(const v of AX){const[l,s]=LS(it,v),L=it[l],S=it[s],th=R.h-it[v],ub=min(th,R.w-S);if(skip(ub))continue;const a=min(ub,R.f-L,R.r-L),b=min(th,R.w-L,R.f-S,R.r-S);
+  const B={kind:'door',mode:'plan',v,l,sh:s};
+  if(a>=ub-1e-9)add({...B,s:a,path:'in',how:nameV(it,v)+'，對準門直直推進去'});
+  else if(b>=ub-1e-9)add({...B,s:b,path:'side',how:nameV(it,v)+'，橫著直直推進去'});
+  else{const g=ub<-60?{s:-INF}:gapSolve(L,S,{f:R.f,r:R.r,t:R.t,F:[-INF,INF],G:[0,R.w],B:[-INF,INF],sym:true},o),z=min(th,g.s);
+   if(z>=max(a,b)-1e-6)add({...B,s:z,path:'turn',how:nameV(it,v)+'，一頭先進門，再慢慢轉進去'});else add({...B,s:max(a,b),path:a>=b?'in':'side',how:nameV(it,v)+'，對準門直直推進去'})}
+  if(enough(C,o))return C}
+ // 立起來，上面先斜進門（側面圖）
+ for(const x of['d','w','h']){const[l,s]=LS(it,x),L=it[l],S=it[s],th=R.w-it[x],ub=min(th,R.h-S,rectIn(L,S,R.f,R.hall).s,rectIn(L,S,R.r,R.hall).s);if(ub<=best+.05||(o.need!==undefined&&ub<o.need))continue;const g=gapSolve(L,S,{f:R.f,r:R.r,t:R.t,F:[0,R.hall],G:[0,R.h],B:[0,R.hall],sym:false},{...o,path:o.need===undefined}),z=min(th,g.s);if(z>best+.05){add({kind:'door',mode:'vert',v:l,x,l,sh:s,s:z,how:vHow(g)});if(enough(C,o))return C}}
+ // 斷面斜著穿過門
+ for(const x of['w','d','h']){const[l,s]=LS(it,x),q=rectIn(it[l],it[s],R.w,R.h),z=min(q.s,R.f-it[x],R.r-it[x]);if(z>best+.05){add({kind:'door',mode:'roll',v:l,x,l,sh:s,p:q.p,s:z,how:'側過來，斜斜的穿過門'})}}
+ return C}
+/* 7. 走廊轉角 */
+function cornC(it,R,o={}){const C=[];let best=-INF;for(const v of AX){const[l,s]=LS(it,v),th=R.h-it[v];if(!o.all&&th<=best+.01)continue;const g=cornerPlan(it[l],it[s],R.a,R.b),z=min(th,g.s);C.push({kind:'corner',mode:'plan',v,l,s:z,sh:s,g,how:nameV(it,v)+(abs(g.turn)<1?'，不用轉，直接橫著過去':'，貼著外側的牆慢慢轉')});best=max(best,z);if(enough(C,o))return C}return C}
+// 平著過不去時，試試把一頭抬高（影子變短）。只當「可以試試看」，不算成過得去
+function lift(it,R){let b=null;for(const x of['d','w','h']){const[l,s]=LS(it,x),X=it[l],Y=it[s];const f=d=>{const c=cos(d*RAD),q=sin(d*RAD),ht=R.h-X*q-Y*c;if(ht<-60)return[-INF];const L2=X*c+Y*q,g=cornerPlan(max(L2,it[x]),min(L2,it[x]),R.a,R.b);return[min(ht,g.s),g,L2]};let bd=0,bs=-INF;for(let d=2;d<90;d+=2){const v=f(d)[0];if(v>bs){bs=v;bd=d}}for(let d=bd-1.75,e=bd+2;d<e;d+=.25){const v=f(d)[0];if(v>bs){bs=v;bd=d}}if(!b||bs>b.s){const q=f(bd);b={kind:'corner',mode:'lift',s:bs,deg:bd,g:q[1],L2:q[2],x,l,sh:s,v:s,how:'一頭抬高大約 '+round(bd)+' 度，再轉過去'}}}return b}
+/* 8. 電梯：要進得了門，也要整個待在車廂裡（門關得起來） */
+function elevC(it,R,o={}){const C=[],e0=(R.w-R.dw)/2;let best=-INF;const add=c=>{C.push(c);best=max(best,c.s)},H=min(R.dh,R.h),dw=min(R.dw,R.w);
+ for(const v of AX){const[l,s]=LS(it,v),L=it[l],S=it[s],th=H-it[v],fit=rectIn(L,S,R.w,R.d),ub=min(th,dw-S,fit.s);if(!o.all&&ub<=best+.01)continue;const a=min(th,dw-S,R.d-L),b=min(th,dw-L,R.d-S),base={kind:'elevator',mode:'plan',v,l,sh:s};
+  if(a>=ub-1e-9)add({...base,s:a,path:'in',how:nameV(it,v)+'，直直推進車廂'});else if(b>=ub-1e-9)add({...base,s:b,path:'side',how:nameV(it,v)+'，橫著推進車廂'});
+  else{const g=ub<-60?{s:-INF}:gapSolve(L,S,{f:INF,r:R.d,t:R.t,F:[-INF,INF],G:[0,R.dw],B:[-e0,R.dw+e0],sym:true},o),z=min(th,g.s);if(z>=max(a,b)-1e-6)add({...base,s:z,path:'turn',how:nameV(it,v)+'，推進去再轉斜，放對角線'});else add({...base,s:max(a,b),path:a>=b?'in':'side',how:nameV(it,v)+'，直直推進車廂'})}
+  if(enough(C,o))return C}
+ for(const x of['d','w','h']){const[l,s]=LS(it,x),L=it[l],S=it[s],th=dw-it[x],ub=min(th,R.dh-S,rectIn(L,S,R.d,R.h).s);if(ub<=best+.05||(o.need!==undefined&&ub<o.need))continue;const g=gapSolve(L,S,{f:INF,r:R.d,t:R.t,F:[0,R.hall],G:[0,R.dh],B:[0,R.h],sym:false},{...o,path:o.need===undefined}),z=min(th,g.s);if(z>best+.05){add({kind:'elevator',mode:'vert',v:l,x,l,sh:s,s:z,how:vHow(g)});if(enough(C,o))return C}}
+ return C}
+// 只看車廂塞不塞得下（長方形斜放的標準公式），不管門
+function carFit(it,R){let b=-INF;for(const v of AX){const[l,s]=LS(it,v);b=max(b,min(R.h-it[v],rectIn(it[l],it[s],R.w,R.d).s),min(R.w-it[v],rectIn(it[l],it[s],R.d,R.h).s),min(R.d-it[v],rectIn(it[l],it[s],R.w,R.h).s))}return b}
+
+const KIND={door:{of:doorOf,C:doorC,chk:r=>bad(r.w,r.h,r.f,r.r)},corner:{of:cornOf,C:cornC,chk:r=>bad(r.a,r.b,r.h)},elevator:{of:elevOf,C:elevC,chk:r=>bad(r.dw,r.dh,r.w,r.d,r.h)}};
+const prep=(k,i,r)=>{const it=itemOf(i),R=KIND[k].of(r);if(bad(it.w,it.d,it.h)||KIND[k].chk(R))return null;for(const o of[it,R])for(const q in o)o[q]=cap(o[q]);return[it,R]};
+const run=(k,i,r,pad=0,all=false)=>{const p=prep(k,i,r);if(!p)return{...BAD};const[it,R]=p,P=max(0,+pad||0),C=KIND[k].C(it,R,{all});for(const c of C)c.where=c.where||'';const o=fin(C,P,all);if(k==='corner'){if(!o.ok){const u=lift(it,R);if(u&&u.s>o.pose.s+.5)o.抬高={可以試:u.s>=P,剩幾公分:floor(u.s*100)/100,角度:u.deg,pose:u}}}if(k==='elevator'){o.車廂塞得下=floor(carFit(it,R)*100+1e-4)/100;if(!o.ok&&o.車廂塞得下>=P)o.說明='很緊，建議再量一次：車廂裡斜放塞得下，可是從門口轉不進去'}return o};
+const fits=(k,i,r,pad=0)=>{const p=prep(k,i,r);if(!p)return false;const need=max(0,+pad||0)-1e-6,C=KIND[k].C(p[0],p[1],{need});return C.some(c=>c.s>=need)};
+// 其他兩個尺寸不變，這一邊最多可以幾公分。step＝精細度
+const longest=(k,i,r,pad=0,dim='w',step=.1,top=600)=>{const it=itemOf(i);const f=v=>fits(k,{...it,[dim]:v*step},r,pad);let a=0,b=round(top/step);if(!f(1))return 0;if(f(b))return top;while(b-a>1){const m=(a+b)>>1;f(m)?a=m:b=m}return a*step};
+window.__sofa={door:(i,r,p)=>run('door',i,r,p),corner:(i,r,p)=>run('corner',i,r,p),elevator:(i,r,p)=>run('elevator',i,r,p),longest,fits,
+ 說明:'door(家具,{w,h,front,back},預留) corner(家具,{a,b,h},預留) elevator(家具,{dw,dh,w,d,h},預留)；家具＝{w,d,h}，公分；預留不寫＝0；longest(關卡,家具,尺寸,預留,"w"|"d"|"h") 算最長可以幾公分'};
+window.__calc={run,prep,gapFn,gapSolve,cornerPlan,cSlack,rectIn,carFit,lift,others,LS,nameV,INF,doorC,cornC,elevC};
+})();
+</script>
+<script src="vendor/tone/Tone.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/","rapier":"./vendor/rapier/rapier.js","kit":"./vendor/kit.js"}}</script>
+<script type="module">
+import {THREE,RAPIER,stage,sounds,play,playAt,music,pool,toast,panel,closePanel,store,tex,rbox,rng,demo,clamp,mix,ease,now} from 'kit';
+const $=s=>document.querySelector(s),S=window.__sofa,C=window.__calc,INF=C.INF,V=(x,y,z)=>new THREE.Vector3(x,y,z),PI=Math.PI,RAD=PI/180;
+
+/* ───── 聲音：木頭、捲尺、電梯叮 ───── */
+sounds((T,out,rev)=>{
+ const dry=new T.Gain(1.75).connect(out),wet=new T.Gain(.45).connect(rev);
+ const mar=pool(8,()=>{const s=new T.FMSynth({harmonicity:4,modulationIndex:2.2,oscillator:{type:'sine'},modulation:{type:'sine'},envelope:{attack:.002,decay:.42,sustain:0,release:.25},modulationEnvelope:{attack:.001,decay:.09,sustain:0,release:.1},volume:-1});s.connect(dry);s.connect(wet);return s});
+ const bass=pool(3,()=>new T.MonoSynth({oscillator:{type:'triangle'},filter:{Q:1,type:'lowpass',rolloff:-24},envelope:{attack:.01,decay:.3,sustain:.15,release:.2},filterEnvelope:{attack:.005,decay:.15,sustain:.3,release:.2,baseFrequency:180,octaves:1.6},volume:-4}).connect(dry));
+ const thud=pool(3,()=>new T.MembraneSynth({pitchDecay:.035,octaves:4,envelope:{attack:.001,decay:.26,sustain:0,release:.1},volume:-1}).connect(dry));
+ const knock=pool(3,()=>new T.MembraneSynth({pitchDecay:.008,octaves:2,envelope:{attack:.001,decay:.07,sustain:0,release:.05},volume:-2}).connect(dry));
+ const bp=new T.Filter(2600,'bandpass').connect(dry),tick=pool(4,()=>new T.NoiseSynth({noise:{type:'white'},envelope:{attack:.001,decay:.022,sustain:0,release:.01},volume:-4}).connect(bp));
+ const lp=new T.Filter(620,'lowpass').connect(dry),rub=pool(4,()=>new T.NoiseSynth({noise:{type:'brown'},envelope:{attack:.03,decay:.14,sustain:0,release:.05},volume:1}).connect(lp));
+ const bell=pool(3,()=>{const s=new T.FMSynth({harmonicity:3.01,modulationIndex:5,envelope:{attack:.002,decay:1.3,sustain:0,release:.5},modulationEnvelope:{attack:.001,decay:.5,sustain:0,release:.3},volume:-6});s.connect(dry);s.connect(wet);return s});
+ const low=pool(2,()=>new T.FMSynth({harmonicity:.5,modulationIndex:3,envelope:{attack:.005,decay:.3,sustain:0,release:.1},volume:-3}).connect(dry));
+ return{mar:(t,n,v=.6)=>mar().triggerAttackRelease(n,.3,t,v),bass:(t,n,v=.6)=>bass().triggerAttackRelease(n,.24,t,v),thud:(t,v=.7)=>{thud().triggerAttackRelease('F1',.2,t,v);tick().triggerAttackRelease(.03,t,v*.5)},knock:(t,n='A3',v=.5)=>knock().triggerAttackRelease(n,.05,t,v),tick:(t,v=.4)=>tick().triggerAttackRelease(.02,t,v),rub:(t,v=.3)=>rub().triggerAttackRelease(.14,t,v),bell:(t,n='E6',v=.5)=>bell().triggerAttackRelease(n,.8,t,v),low:(t,n='E2',v=.6)=>low().triggerAttackRelease(n,.25,t,v)}});
+const sfx={ok(){['C5','E5','G5','C6'].forEach((n,i)=>playAt(i*.09,'mar',n,.65))},no(){play('low','G2',.7);playAt(.2,'low','D2',.8)},mid(){play('bell','A5',.4);playAt(.16,'mar','E5',.5)},tap(){play('knock','D4',.45)}};
+
+/* ───── 舞台 ───── */
+const K=await stage({bg:0xf3e8d3,gravity:[0,0,0],fov:30,env:.42,exposure:1.02,sun:[3.2,7.5,4.2],sunI:2.7,area:4.6,shadow:2048});
+K.paused=true;K.light.color.set(0xffe9c4);K.scene.add(new THREE.HemisphereLight(0xfff6e6,0x9db8a6,.75));
+const terr=(()=>{const r=rng(7),pal=['#b4523a','#5f8472','#d8a23e','#8b7f70','#fffaf0','#c98d72','#3f5f55'];const t=tex(512,512,(c,w,h)=>{c.fillStyle='#e9dfc9';c.fillRect(0,0,w,h);for(let i=0;i<620;i++){const x=r()*w,y=r()*h,s=2+r()*r()*13,n=5+(r()*3|0),a0=r()*6.3;c.fillStyle=pal[r()*pal.length|0];c.globalAlpha=.55+r()*.4;for(const[ox,oy]of[[0,0],[w,0],[-w,0],[0,h],[0,-h]]){c.beginPath();for(let k=0;k<n;k++){const a=a0+k/n*6.283,q=s*(.6+.4*((k*7919+i*31)%10)/10);c.lineTo(x+ox+Math.cos(a)*q,y+oy+Math.sin(a)*q*.8)}c.fill()}}c.globalAlpha=1});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t})();
+const steelT=tex(256,256,(c,w,h)=>{const r=rng(3);c.fillStyle='#ece0c6';c.fillRect(0,0,w,h);for(let i=0;i<500;i++){c.fillStyle=r()<.5?'rgba(255,252,240,.10)':'rgba(140,115,75,.045)';c.fillRect(r()*w,0,1+r()*2,h)}});
+const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.82,metalness:0,...o});
+const M={floor:mat(0xffffff,{map:terr,roughness:.42}),mint:mat(0x86bfa4,{roughness:.6}),line:mat(0x1f5a4a),cream:mat(0xfaf0da),cap:mat(0xb8553a),capG:mat(0x1f5a4a),wood:mat(0x9a5a32,{roughness:.6}),woodL:mat(0xc98a4e,{roughness:.65}),base:mat(0xb77d48,{roughness:.7}),steel:mat(0xffffff,{map:steelT,roughness:.36,metalness:.18}),steelD:mat(0xb39a6c,{roughness:.4,metalness:.3}),rubber:mat(0x3b6d5e,{roughness:.9}),red:mat(0xc8452c),tape:mat(0xf6c22f,{roughness:.5}),dark:mat(0x26302c),hatch:mat(0xffffff,{map:(()=>{const t=tex(128,128,(c,w,h)=>{c.fillStyle='#1f5a4a';c.fillRect(0,0,w,h);c.strokeStyle='#2b7260';c.lineWidth=7;for(let i=-1;i<4;i++){c.beginPath();c.moveTo(i*64-64,h+8);c.lineTo(i*64+72,-8);c.stroke()}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3.2,3.2);t.anisotropy=8;return t})(),roughness:.9}),hazard:mat(0xffffff,{map:(()=>{const t=tex(64,128,(c,w,h)=>{c.fillStyle='#f6c22f';c.fillRect(0,0,w,h);c.fillStyle='#26302c';for(let i=-2;i<6;i++){c.beginPath();c.moveTo(0,i*32);c.lineTo(w,i*32-32);c.lineTo(w,i*32-16);c.lineTo(0,i*32+16);c.fill()}});t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})()})};
+const keep=new Set(Object.values(M));
+const blk=(g,x0,x1,y0,y1,z0,z1,m,sh=true)=>{if(x1-x0<1e-4||y1-y0<1e-4||z1-z0<1e-4)return null;const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);b.castShadow=sh;b.receiveShadow=true;g.add(b);return b};
+const topM=(side,cap)=>[side,side,cap,side,side,side];
+// 牆：下半薄荷綠漆、一條線、上半米白；被切開的頂面是磚紅色，像建築模型
+const wall=(g,x0,x1,z0,z1,h)=>{if(h<=.5)return blk(g,x0,x1,0,h,z0,z1,topM(M.mint,M.cap));if(h<=.94)return blk(g,x0,x1,0,h,z0,z1,topM(M.mint,M.cap));blk(g,x0,x1,0,.9,z0,z1,M.mint);blk(g,x0,x1,.9,.94,z0,z1,M.line);blk(g,x0,x1,.94,h,z0,z1,topM(M.cream,M.cap))};
+const floorR=(g,x0,x1,z0,z1,m=M.floor)=>{const f=new THREE.PlaneGeometry(x1-x0,z1-z0),p=f.attributes.position,u=f.attributes.uv,cx=(x0+x1)/2,cz=(z0+z1)/2;for(let i=0;i<p.count;i++)u.setXY(i,(p.getX(i)+cx)/1.5,(p.getY(i)-cz)/1.5);const q=new THREE.Mesh(f,m);q.rotation.x=-PI/2;q.position.set(cx,0,cz);q.receiveShadow=true;g.add(q);return q};
+const baseR=(g,x0,x1,z0,z1)=>{const b=new THREE.Mesh(rbox(x1-x0+.24,.14,z1-z0+.24,.05),M.base);b.position.set((x0+x1)/2,-.075,(z0+z1)/2);b.castShadow=b.receiveShadow=true;g.add(b)};
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.16,color:0x6b4a1e}));ground.rotation.x=-PI/2;ground.position.y=-.146;ground.receiveShadow=true;K.scene.add(ground);
+const wipe=g=>{g.traverse(o=>{if(o.geometry)o.geometry.dispose();const l=Array.isArray(o.material)?o.material:[o.material];for(const m of l)if(m&&!keep.has(m)){m.map&&m.map.dispose();m.dispose()}});g.clear()};
+
+/* ───── 家具：每一件都剛好塞滿 寬×高×深 的長方體 ───── */
+const FM={sofa:mat(0xd9482a,{roughness:.95}),sofaL:mat(0xee6c42,{roughness:.95}),leg:mat(0x5b3520,{roughness:.6}),fr:mat(0x8fbfcb,{roughness:.35}),frL:mat(0xa9d3dc,{roughness:.32}),chrome:mat(0xf2ead8,{roughness:.25,metalness:.6}),bed:mat(0xfdf8ec,{roughness:.95}),bedB:mat(0x4f7fae,{roughness:.9}),bedS:mat(0xbcd3e2,{roughness:.95}),ward:mat(0xb97a42,{roughness:.6}),wardL:mat(0xcf9458,{roughness:.6}),wash:mat(0xf7f1e4,{roughness:.35}),glass:mat(0x24424f,{roughness:.15,metalness:.2}),box:mat(0xd2a266,{roughness:.9}),boxT:mat(0xb98142,{roughness:.6}),fur:mat(0xf0a24a,{roughness:1}),furW:mat(0xfff3df,{roughness:1})};for(const m of Object.values(FM))keep.add(m);
+function furn(type,W,H,D){const g=new THREE.Group,X=W/2,Y=H/2,Z=D/2;const r=(x0,x1,y0,y1,z0,z1,m,q=.04)=>{const w=x1-x0,h=y1-y0,d=z1-z0;if(w<.004||h<.004||d<.004)return;const b=new THREE.Mesh(rbox(w,h,d,Math.min(q,w*.45,h*.45,d*.45)),m);b.position.set((x0+x1)/2-X,(y0+y1)/2-Y,(z0+z1)/2-Z);b.castShadow=b.receiveShadow=true;g.add(b);return b};
+ if(type==='sofa'){const l=Math.min(.1,H*.13),a=Math.min(.2,W*.13),b=Math.min(.24,D*.28),sh=H*.5;for(const x of[.05,W-.1])for(const z of[.05,D-.1])r(x,x+.05,0,l+.02,z,z+.05,FM.leg,.01);
+  r(.01,W-.01,l,sh*.72,.01,D-.01,FM.sofa);r(0,a,l,H*.7,0,D,FM.sofa,.07);r(W-a,W,l,H*.7,0,D,FM.sofa,.07);r(a*.6,W-a*.6,l,H,0,b,FM.sofa,.08);const n=Math.max(1,Math.round((W-2*a)/.68)),c=(W-2*a)/n;for(let i=0;i<n;i++){r(a+i*c+.006,a+(i+1)*c-.006,sh*.68,sh,b*.8,D-.015,FM.sofaL,.06);r(a+i*c+.012,a+(i+1)*c-.012,sh*.95,H*.97,b*.7,b*1.55,FM.sofaL,.07)}}
+ else if(type==='fridge'){const f=D-.05;r(0,W,0,H,0,f,FM.fr,.03);const s=H*.36,m=W>.8;r(.006,W-.006,.03,s-.006,f-.01,D-.022,FM.frL,.02);if(m){r(.006,W/2-.004,s+.006,H-.006,f-.01,D-.022,FM.frL,.02);r(W/2+.004,W-.006,s+.006,H-.006,f-.01,D-.022,FM.frL,.02);r(W/2-.05,W/2-.028,s+.2,s+.75,D-.03,D,FM.chrome,.01);r(W/2+.028,W/2+.05,s+.2,s+.75,D-.03,D,FM.chrome,.01)}else{r(.006,W-.006,s+.006,H-.006,f-.01,D-.022,FM.frL,.02);r(W-.08,W-.055,s+.12,s+.6,D-.03,D,FM.chrome,.01)}r(W*.3,W*.7,s-.09,s-.065,D-.03,D,FM.chrome,.01)}
+ else if(type==='bed'){r(0,W,0,H,0,D,FM.bed,.05);r(-.002,W+.002,H*.42,H*.58,-.002,D+.002,FM.bedB,.05);const n=Math.max(3,Math.round(W/.36));for(let i=0;i<n;i++)r((i+.32)*W/n,(i+.68)*W/n,H-.02,H+.001,.05,D-.05,FM.bedS,.008)}
+ else if(type==='ward'){r(0,W,0,H,0,D-.03,FM.ward,.015);const n=Math.max(2,Math.round(W/.5));for(let i=0;i<n;i++){r(i*W/n+.006,(i+1)*W/n-.006,.07,H-.03,D-.035,D-.018,FM.wardL,.01);r((i+(i%2?.12:.88))*W/n-.012,(i+(i%2?.12:.88))*W/n+.012,H*.45,H*.55,D-.02,D,FM.leg,.006)}}
+ else if(type==='wash'){r(0,W,0,H,0,D-.03,FM.wash,.03);const R=Math.min(W,H*.62)*.34;for(const[q,m,z]of[[R*1.18,FM.chrome,D-.022],[R,FM.glass,D-.012]]){const c=new THREE.Mesh(new THREE.CylinderGeometry(q,q,.024,40),m);c.rotation.x=PI/2;c.position.set(0,H*.44-Y,z-Z);c.castShadow=true;g.add(c)}r(W*.08,W*.45,H*.86,H*.94,D-.035,D-.02,FM.bedB,.01);for(const x of[.66,.82])r(W*x-.025,W*x+.025,H*.87,H*.87+.05,D-.035,D-.01,FM.chrome,.01)}
+ else if(type==='desk'){r(0,W,H-.045,H,0,D,FM.wardL,.012);for(const x of[.03,W-.09])for(const z of[.03,D-.09])r(x,x+.06,0,H-.04,z,z+.06,FM.ward,.01);r(.09,W-.09,H-.13,H-.045,.04,.07,FM.ward,.006)}
+ else{r(0,W,0,H,0,D,FM.box,.012);r(W/2-.03,W/2+.03,-.0015,H+.0015,-.0015,D+.0015,FM.boxT,.01);r(W*.62,W*.9,H*.6,H*.6+.012,D-.001,D+.0015,FM.leg,.002)}
+ return g}
+/* ───── 小人：165 公分，拿來比大小 ───── */
+function human(shirt,pants,cap){const g=new THREE.Group,m=(geo,c,x,y,z,p=g)=>{const b=new THREE.Mesh(geo,typeof c==='number'?mat(c):c);b.position.set(x,y,z);b.castShadow=true;p.add(b);return b};const skin=0xf0bd92;
+ m(rbox(.38,.5,.23,.1),shirt,0,1.08,0);m(rbox(.35,.2,.22,.08),pants,0,.83,0);for(const x of[-.09,.09])m(rbox(.07,.42,.03,.012),pants,x,1.02,.112);m(new THREE.SphereGeometry(.135,24,18),skin,0,1.49,0).scale.set(1,1.08,1);
+ const hat=new THREE.Mesh(new THREE.SphereGeometry(.146,24,12,0,6.3,0,1.45),mat(cap));hat.position.set(0,1.515,-.004);hat.castShadow=true;g.add(hat);m(rbox(.17,.022,.12,.01),cap,0,1.53,.15);for(const x of[-.048,.048])m(new THREE.SphereGeometry(.016,10,8),0x2a211a,x,1.485,.128);m(new THREE.TorusGeometry(.034,.007,6,12,PI),0x9b4a33,0,1.445,.124).rotation.z=PI;
+ const limb=(x,y,len,r,c,c2)=>{const p=new THREE.Group;p.position.set(x,y,0);g.add(p);m(new THREE.CapsuleGeometry(r,len-2*r,5,12),c,0,-len/2,0,p);m(new THREE.SphereGeometry(r*1.15,12,10),c2,0,-len+.01,r===.07?.03:0,p);return p};
+ g.userData={L:[limb(-.09,.8,.76,.07,pants,0x3b2a20),limb(.09,.8,.76,.07,pants,0x3b2a20)],A:[limb(-.225,1.28,.56,.05,shirt,skin),limb(.225,1.28,.56,.05,shirt,skin)],w:0,p:V(0,0,0)};return g}
+const pose=(g,walk,reach)=>{const u=g.userData,s=Math.sin(u.w)*walk;u.L[0].rotation.x=s*.6;u.L[1].rotation.x=-s*.6;u.A[0].rotation.x=mix(-s*.5,-1.25,reach);u.A[1].rotation.x=mix(s*.5,-1.25,reach);u.A[0].rotation.z=mix(.08,-.06,reach);u.A[1].rotation.z=mix(-.08,.06,reach)};
+
+/* ───── 鏡頭：每次都算出剛好裝得下的距離 ───── */
+const cam={az:.6,el:.8,d:8,t:V(0,.4,0),ua:0,ue:0,spot:V(0,0,0),z:0};
+const view=()=>{const W=K.W,H=K.H,wide=W>=860,sh=$('#sheet').getBoundingClientRect(),game=document.body.classList.contains('game');return wide?{x0:34,x1:sh.left-14,y0:game?116:176,y1:H-(game?24:84)}:{x0:10,x1:W-10,y0:game?98:122,y1:sh.top-(game?10:62)}};
+function place(){const r=view();K.camera.setViewOffset(K.W,K.H,K.W/2-(r.x0+r.x1)/2,K.H/2-(r.y0+r.y1)/2,K.W,K.H)}
+const dirOf=(az,el)=>V(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));
+function fit(pts,az,el){const r=view(),F=K.H/2/Math.tan(K.camera.fov/2*RAD),hw=Math.max(40,(r.x1-r.x0)/2),hh=Math.max(40,(r.y1-r.y0)/2),n=dirOf(az,el),R=V(Math.cos(az),0,-Math.sin(az)),U=n.clone().cross(R),t=V(0,0,0);for(const p of pts)t.addScaledVector(p,1/pts.length);let d=5;const q=V(0,0,0);for(let k=0;k<8;k++){d=1;for(const p of pts){q.copy(p).sub(t);const z=q.dot(n);d=Math.max(d,Math.abs(q.dot(R))*F/hw+z,Math.abs(q.dot(U))*F/hh+z)}let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of pts){q.copy(p).sub(t);const z=d-q.dot(n),x=q.dot(R)/z,y=q.dot(U)/z;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}t.addScaledVector(R,(x0+x1)/2*d*.9).addScaledVector(U,(y0+y1)/2*d*.9)}return{t,d}}
+const boxPts=(x0,x1,y0,y1,z0,z1)=>[x0,x1].flatMap(x=>[y0,y1].flatMap(y=>[z0,z1].map(z=>V(x,y,z))));
+
+/* ───── 把算出來的走法變成一格一格的位置 ───── */
+const RIG=(dirs)=>{const m=new THREE.Matrix4().makeBasis(dirs.w,dirs.h,dirs.d);return m.determinant()};
+const quatOf=(dirs,flip)=>{const a={w:dirs.w.clone(),h:dirs.h.clone(),d:dirs.d.clone()};if(flip)a[flip].negate();return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(a.w,a.h,a.d))};
+const smooth=(a,n)=>{for(let g=0;g<n;g++){const b=a.slice();for(let i=1;i<a.length-1;i++)a[i]=(b[i-1]+2*b[i]+b[i+1])/4}return a};
+/* 回傳 {F:[{p,q,s,foot}], tight, tape, item…}。單位換成公尺；門的場景 x＝左右、z＝朝鏡頭（門外），轉角的場景 x、z＝平面 */
+function makeAnim(kind,it,R,P){const X={kind,it,R,P,F:[]},F=X.F,up=V(0,1,0);let flip=null,first=true;const add=(p,dirs,s,foot,x={})=>{if(first){flip=RIG(dirs)<0?(P.sh||P.x||'d'):null;first=false}F.push({p,q:quatOf(dirs,flip),s,foot,...x})};
+ if(kind==='corner'){const lift=P.mode==='lift',a=R.a,b=R.b;let L,W,dl=0;const H0=lift?it[P.sh]:it[P.v];if(lift){L=P.L2;W=it[P.x]}else{L=it[P.l];W=it[P.sh]}const swap=L<W;const l=Math.max(L,W),w=Math.min(L,W),E1=X.E1=b+Math.max(150,l*.95),E2=X.E2=a+Math.max(150,l*.95);
+  const at=(psi,tl)=>{let p=((psi%180)+180)%180;const n0=psi*RAD,Ld=V(Math.cos(n0),0,-Math.sin(n0)),Wd=V(Math.sin(n0),0,Math.cos(n0));const c=Math.abs(Math.cos(n0)),s=Math.abs(Math.sin(n0));const hx=(l*c+w*s)/2,hy=(l*s+w*c)/2;let q=p,ll=l,ww=w;if(p>90){q=p-90;ll=w;ww=l}const qc=Math.cos(q*RAD),qs=Math.sin(q*RAD),E=b*qs+a*qc-ll*qs*qc-ww,ex=b-2*hx,ey=a-2*hy;return{Ld,Wd,hx,hy,E,ex,ey,qc,qs,s:Math.max(E,ex,ey)}};
+  const dirs=(o,tl)=>{const long=swap?o.Wd:o.Ld,sh=swap?o.Ld:o.Wd;if(!lift)return{[P.l]:o.Ld.clone(),[P.sh]:o.Wd.clone(),[P.v]:up.clone()};const h=long,c=Math.cos(tl*RAD),s=Math.sin(tl*RAD);return{[P.l]:h.clone().multiplyScalar(c).addScaledVector(up,s),[P.sh]:h.clone().multiplyScalar(-s).addScaledVector(up,c),[P.x]:sh.clone()}};
+  const hgt=tl=>lift?it[P.l]*Math.sin(tl*RAD)+it[P.sh]*Math.cos(tl*RAD):it[P.v];
+  const put=(x,y,psi,tl,s,o)=>{const h=hgt(tl),foot={c:[x,y],u:[o.Ld.x,o.Ld.z],l,w};add(V(x/100,h/200,y/100),dirs(o,tl),Math.min(s,R.h-h),foot,{psi,h,o})};
+  const p0=P.g.from,tn=P.g.turn,tl=lift?P.deg:0,A=at(p0),Z=at(p0+tn);
+  const cen=(o,k=.5)=>{let x=o.hx,y=o.hy;const e=Math.max(0,o.s)*k;if(o.E>=o.s-.01){x+=o.qs*e;y+=o.qc*e}else if(o.ex>=o.ey){x+=e;y+=Math.max(0,Math.min(6,o.ey/2))}else{y+=e;x+=Math.max(0,Math.min(6,o.ex/2))}return[x,y]};
+  const c0=cen(A),c1=cen(Z),x0=E1-Math.min(l,A.hx*2)/2,y1=E2-Z.hy;const ya=A.hy+Math.max(A.ey,0)/2,xb=Z.hx+Math.max(Z.ex,0)/2;
+  if(lift)for(let i=0;i<=24;i++)put(x0,ya,p0,tl*i/24,A.ey,A);
+  for(let i=0;i<=50;i++){const k=i/50,x=mix(x0,c0[0],k);put(x,mix(ya,c0[1],clamp((k-.7)/.3)),p0,tl,A.ey,A)}
+  const N=Math.max(2,Math.round(Math.abs(tn)*1.2)),xs=[],ys=[],os=[];for(let i=0;i<=N;i++){const o=at(p0+tn*i/N),c=cen(o);os.push(o);xs.push(c[0]);ys.push(c[1])}
+  for(let i=1;i<=N;i++)put(xs[i],ys[i],p0+tn*i/N,tl,os[i].s,os[i]);
+  for(let i=1;i<=50;i++){const k=i/50;put(mix(c1[0],xb,clamp(k/.3)),mix(c1[1],y1,k),p0+tn,tl,Z.ex,Z)}
+  if(lift)for(let i=1;i<=20;i++)put(xb,y1,p0+tn,tl*(1-i/20),Z.ex,Z);
+ }else{const el=kind==='elevator',dw=el?R.dw:R.w,dh=el?R.dh:R.h,f=el?INF:R.f,r=el?R.d:R.r,t=R.t,ce=el?R.h:R.hall,e0=el?(R.w-dw)/2:0,vert=P.mode==='vert',roll=P.mode==='roll';
+  const Lk=P.l,Sk=P.sh,Vk=vert||roll?P.x:P.v,L=it[Lk],W=it[Sk],T=it[Vk];Object.assign(X,{dw,dh,f,r,t,ce,vert,roll});const third=vert?dw-T:el?Math.min(dh,ce)-T:dh-T;
+  if(roll){const c=Math.cos(P.p),s=Math.sin(P.p),h=(L*s+W*c)/2;for(let i=0;i<=100;i++){const v=mix(-T/2-90,t+T/2+30,i/100);add(V(0,(h+.2)/100,-v/100),{[Lk]:V(c,s,0),[Sk]:V(-s,c,0),[Vk]:V(0,0,-1)},v+T/2>0?P.s:50,{c:[0,-v],u:[1,0],l:L*c+W*s,w:T})}X.th=third;}
+  else{const env=vert?{f,r,t,F:[0,R.hall],G:[0,dh],B:[0,ce],sym:false}:{f,r,t,F:[-INF,INF],G:[0,dw],B:el?[-e0,dw+e0]:[-INF,INF],sym:true};X.env=env;const fn=C.gapFn(L,W,env);let Q;if(P.path==='in'||P.path==='side')Q=Array.from({length:121},(_,i)=>[P.path==='in'?PI/2:0,i/120]);else{const g=C.gapSolve(L,W,env,{path:true});Q=g.Q}
+   // 沿路重新取點，間隔一樣長
+   const pts=[];for(let i=0;i<Q.length;i++){const o=fn(...Q[i]);pts.push({th:Q[i][0],k:Q[i][1],v:o.S-o.hv})}const D=[0];for(let i=1;i<pts.length;i++)D.push(D[i-1]+Math.abs(pts[i].v-pts[i-1].v)+Math.abs(pts[i].th-pts[i-1].th)*L/2);const N=170,U=[];for(let i=0,j=0;i<=N;i++){const d=D[D.length-1]*i/N;while(j<D.length-2&&D[j+1]<d)j++;const w=D[j+1]>D[j]?clamp((d-D[j])/(D[j+1]-D[j])):0;U.push([mix(pts[j].th,pts[j+1].th,w),mix(pts[j].k,pts[j+1].k,w)])}
+   // 左右位置：能放中間就放中間，沒有限制的地方跟著前後走
+   const lo=[],hi=[];let cu=[];for(const u of U){const o=fn(...u);lo.push(o.lo);hi.push(o.hi);cu.push(vert?o.lo+.3:o.lo>-1e5&&o.hi<1e5?(o.lo+o.hi)/2:o.lo>-1e5?o.lo+4:o.hi<1e5?o.hi-4:NaN)}
+   if(!vert){const g=cu.findIndex(x=>x===x);if(g<0)cu.fill(dw/2);else{for(let i=g-1;i>=0;i--)cu[i]=cu[i+1];for(let i=g+1;i<cu.length;i++)if(cu[i]!==cu[i])cu[i]=cu[i-1]}for(let g=0;g<40;g++){smooth(cu,1);for(let i=0;i<cu.length;i++)if(hi[i]>lo[i])cu[i]=clamp(cu[i],Math.max(-INF,lo[i]),Math.min(INF,hi[i]));else cu[i]=(lo[i]+hi[i])/2}}
+   const put=(u,v,th,s,x)=>{const c=Math.cos(th),q=Math.sin(th);if(vert)add(V(0,u/100,-v/100),{[Lk]:V(0,c,-q),[Sk]:V(0,-q,-c),[Vk]:V(1,0,0)},s,{c:[0,-v],u:[1,0],l:T,w:2*(L/2*Math.abs(q)+W/2*Math.abs(c))},x);else add(V((u-dw/2)/100,T/200,-v/100),{[Lk]:V(c,0,-q),[Sk]:V(-q,0,-c),[Vk]:V(0,1,0)},s,{c:[u-dw/2,-v],u:[c,-q],l:L,w:W},x)};
+   const o0=fn(...U[0]),v0=o0.S-o0.hv,Y0=2*o0.hv;if(!vert){if(f<280){const far=L*.55+90;for(let i=0;i<40;i++)put(cu[0]+far*(1-i/40),v0,U[0][0],f-Y0,{pre:1})}else for(let i=0;i<30;i++)put(cu[0],v0-130*(1-i/30),U[0][0],50,{pre:1})}else for(let i=0;i<26;i++)put(o0.lo+.3,v0-Math.min(f-Y0,90)*(1-i/26),U[0][0],Math.min(o0.s,50),{pre:1});
+   U.forEach((u,i)=>{const o=fn(...u);put(cu[i],o.S-o.hv,u[0],Math.min(o.s,o.S>.01?third:INF),{u,lo:o.lo,hi:o.hi,by:third<=o.s+.02?3:o.by,hw:o.hw,hq:o.hq,S:o.S,hv:o.hv})});
+   const Ue=U[U.length-1],oe=fn(...Ue),room=Math.min(r-2*oe.hv,60);if(!el&&room>4)for(let i=1;i<=16;i++)put(cu[cu.length-1],oe.S-oe.hv+(room-3)*i/16,Ue[0],50,{});X.third=third}}
+ // 最窄的那一格；過不去的話，停在第一個碰到的地方
+ let ti=0,ts=1e9;F.forEach((q,i)=>{if(!q.pre&&q.s<ts-.02){ts=q.s;ti=i}});const same=F.map((q,i)=>!q.pre&&q.s<ts+.05?i:-1).filter(i=>i>=0);if(same.length>6)ti=same[same.length>>1];
+ X.stuck=ts<0;if(X.stuck){let i=F.findIndex(q=>q.s<0&&!q.pre);if(i<0)i=F.findIndex(q=>q.s<0);ti=Math.max(1,i);const f0=F[ti-1];F.length=ti+1;F[ti]={...f0,s:F[ti].s}}X.ti=ti;X.pt=ti/(F.length-1);X.s=ts;return X}
+/* ───── 場景：門、轉角、電梯、量家具 ───── */
+const sim=new THREE.Group,set=new THREE.Group,itemG=new THREE.Group,ghost=new THREE.Group;K.scene.add(sim);sim.add(set,itemG,ghost);
+const P1=human(0x2f5f8f,0x24405f,0xf6c22f),P2=human(0xe8a13a,0x3d5a4c,0xc8452c);sim.add(P1,P2);
+const tapeM=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0xf6c22f}));tapeM.renderOrder=5;const tapeE=[0,1].map(()=>new THREE.Mesh(new THREE.BoxGeometry(.014,.09,.014),new THREE.MeshBasicMaterial({color:0x26302c})));sim.add(tapeM,...tapeE);
+const redM=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xe02a14,roughness:.6,transparent:true,opacity:.86}));sim.add(redM);keep.add(redM.material);
+const edgeMat=new THREE.LineBasicMaterial({color:0x26302c,transparent:true,opacity:.55}),ghostMat=new THREE.LineBasicMaterial({color:0x17774b}),ghostFill=new THREE.MeshBasicMaterial({color:0x17774b,transparent:true,opacity:.10,depthWrite:false});keep.add(edgeMat).add(ghostMat).add(ghostFill);
+const tags=[0,1,2].map(()=>{const d=document.createElement('div');d.className='tag';const l=document.createElement('div');l.className='lead';document.body.append(l,d);return{d,l,on:false}});
+const tag=(i,p,text,cls='',dx=0,dy=-46)=>{const t=tags[i];t.on=true;t.p=p;t.dx=dx;t.dy=dy;if(t.d.textContent!==text)t.d.textContent=text;t.d.className='tag '+cls};
+const noTags=()=>{for(const t of tags)t.on=false};
+function drawTags(){const r=view(),used=[];for(const t of tags){if(!t.on){t.d.style.opacity=0;t.l.style.opacity=0;continue}const[x,y]=K.project(t.p),w=t.d.offsetWidth,h=t.d.offsetHeight;let X=clamp(x+t.dx,r.x0+w/2+(K.W>=860?0:16),r.x1-w/2),Y=clamp(y+t.dy,r.y0-6+h/2,r.y1-h/2);for(const u of used)if(Math.abs(u[0]-X)<(u[2]+w)/2+4&&Math.abs(u[1]-Y)<h+4)Y=u[1]+(Y>=u[1]?1:-1)*(h+5);used.push([X,Y,w]);t.d.style.opacity=1;t.d.style.transform=`translate(${X-w/2}px,${Y-h/2}px)`;const dx=x-X,dy=y-Y,len=Math.hypot(dx,dy);t.l.style.opacity=len>h*.7?1:0;t.l.style.width=len+'px';t.l.style.transform=`translate(${X}px,${Y-1.5}px) rotate(${Math.atan2(dy,dx)}rad)`}}
+const now3={A:null,type:'sofa',it:null,p:0,play:false,mode:'none',base:null};let ex=null;
+const setItem=(type,it)=>{wipe(itemG);const g=furn(type,it.w/100,it.h/100,it.d/100);itemG.add(g);const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(it.w/100,it.h/100,it.d/100)),edgeMat);itemG.add(e);now3.type=type;now3.it={...it}};
+const setGhost=(it,f)=>{wipe(ghost);if(!f)return;const b=new THREE.BoxGeometry(it.w/100,it.h/100,it.d/100);ghost.add(new THREE.LineSegments(new THREE.EdgesGeometry(b),ghostMat),new THREE.Mesh(b,ghostFill));ghost.position.copy(f.p);ghost.quaternion.copy(f.q)};
+const setTape=(a,b,on=true)=>{tapeM.visible=tapeE[0].visible=tapeE[1].visible=on;if(!on)return;const d=a.distanceTo(b),m=a.clone().add(b).multiplyScalar(.5),dir=b.clone().sub(a).normalize(),up=Math.abs(dir.y)>.9?V(0,0,1):V(0,1,0);tapeM.position.copy(m);tapeM.scale.set(.05,.022,Math.max(.004,d));tapeM.up.copy(up);tapeM.lookAt(b);tapeE.forEach((e,i)=>{e.position.copy(i?b:a);e.quaternion.copy(tapeM.quaternion)})};
+
+function sceneDoor(X){const g=set,el=X.kind==='elevator',c=v=>v/100,side=X.vert||X.F[X.ti].by===3,t=c(X.t),dw=c(X.dw),dh=c(X.dh),big=Math.max(X.it.w,X.it.d,X.it.h)/100,ce=c(X.ce),hall=c(X.R.hall);
+ const f=X.f<400?c(X.f):Math.max(1.35,big*.5+.55),cl=X.f<400,rz=el?c(X.r):Math.min(c(X.r),big*.75+.7),rc=el||c(X.r)<=rz+.001,cw=el?c(X.R.w):0;
+ const XL=side?.95:dw/2+Math.max(.7,big*.35),XR=side?dw/2+.28:dw/2+(X.f<280?big*1.05+.25:.7),rl=el?cw/2:XL,rr=el?cw/2:XR,hh=side?hall:.42;X.side=side;
+ baseR(g,-Math.max(XL,rl),Math.max(XR,rr),-t-rz-.08,f+.08);floorR(g,-XL,XR,0,f);floorR(g,-dw/2,dw/2,-t,0,M.capG);floorR(g,-rl,rr,-t-rz,-t,el?M.rubber:M.floor);
+ const W2=el?(x0,x1,z0,z1,h)=>blk(g,x0,x1,0,h,z0,z1,topM(M.steel,M.steelD)):(...a)=>wall(g,...a);
+ // 有門的那面牆
+ const j=.045;wall(g,-Math.max(XL,rl),-dw/2-j,-t,0,hh);wall(g,dw/2+j,Math.max(XR,rr),-t,0,side?.1:hh);const fm=el?M.steelD:M.wood;blk(g,-dw/2-j,-dw/2,0,dh,-t-.012,.02,fm);if(side)blk(g,dw/2,dw/2+j,0,.1,-t-.012,.02,fm);else blk(g,dw/2,dw/2+j,0,dh,-t-.012,.02,fm);
+ blk(g,-dw/2-j,dw/2+(side?0:j),dh,dh+.05,-t-.012,.02,fm);if(side){blk(g,-dw/2-j,dw/2,dh+.05,hall,-t,0,M.cream);if(cl)wall(g,-XL,dw/2,f,f+.07,hall)}else if(cl)wall(g,-XL,XR,f,f+.07,.09);
+ if(el){wall(g,-XL,-XL,0,0,0);W2(-cw/2-.05,-cw/2,-t-rz,-t,side?ce:1.12);if(!side)W2(cw/2,cw/2+.05,-t-rz,-t,1.12);else W2(cw/2,cw/2+.05,-t-rz,-t,.06);W2(-cw/2-.05,side?dw/2:cw/2+.05,-t-rz-.05,-t-rz,side?ce:1.12);if(side)blk(g,-cw/2-.05,dw/2,ce,ce+.05,-t-rz-.05,-t,M.steelD);
+  blk(g,-cw/2,-cw/2+.025,.86,.92,-t-rz+.08,-t-.1,M.wood);blk(g,-cw/2+.04,side?dw/2:cw/2-.04,.86,.92,-t-rz,-t-rz+.025,M.wood);blk(g,-dw/2-.3,-dw/2-.17,.92,1.1,0,.02,M.steelD);for(const y of[.97,1.04])blk(g,-dw/2-.25,-dw/2-.22,y,y+.03,.02,.03,M.tape,false)}
+ else{if(rc)wall(g,-rl,side?dw/2:rr,-t-rz-.07,-t-rz,side?hall:1.12);const lf=new THREE.Group;lf.position.set(-dw/2-.05,0,-t-.03);g.add(lf);blk(lf,-dw,0,.01,side?dh:Math.min(dh,1.12),-.04,0,topM(M.woodL,M.cap));blk(lf,-dw+.05,-dw+.09,.98,1.04,-.09,-.04,M.tape)}
+ const it=X.F[X.ti].p;X.area={hall:{x0:-XL+.22,x1:XR-.22,z0:.24,z1:f-.22},room:el?null:{x0:-rl+.25,x1:rr-.25,z0:-t-rz+.25,z1:-t-.25}};
+ X.box=side?boxPts(-dw/2-.2,dw/2,0,Math.max(hall,dh)+.02,-t-rz,Math.min(f,big+.5)):boxPts(-Math.min(XL,Math.max(dw/2+.5,cw/2)),Math.min(XR,X.f<280?big*.72+.35:XL),0,Math.min(1.5,Math.max(1.12,c(X.F[X.ti].p.y*200))),-t-rz,Math.min(f,big*.8+.3));
+ X.az=side?1.18:X.f<280?.3:.26;X.el=side?.24:el?.8:.84;if(X.vert&&X.th!==undefined)X.el=.3}
+function sceneCorner(X){const g=set,c=v=>v/100,a=c(X.R.a),b=c(X.R.b),E1=c(X.E1),E2=c(X.E2),ce=c(X.R.h),k=.09;const ceil=X.F[X.ti].by3||X.ceil;baseR(g,-k,E1,-k,E2);floorR(g,0,E1,0,a);floorR(g,0,b,a,E2);const hh=ceil?Math.min(ce,2.6):1.3;
+ wall(g,-k,E1,-k,0,hh);wall(g,-k,0,0,E2,hh);wall(g,b,E1,a,a+k,.4);wall(g,b,b+k,a+k,E2,.4);blk(g,b-.002,b+.05,0,1.15,a-.002,a+.05,M.hazard);
+ // 牆上的東西：窗、電表箱（高處，不佔走道）
+ if(hh>1.25){blk(g,E1-.95,E1-.35,1.0,hh-.06,.0,.012,M.capG,false);blk(g,.0,.012,1.0,hh-.06,E2-.8,E2-.45,M.wood,false)}
+ if(ceil){const m=new THREE.Mesh(new THREE.BoxGeometry(b+.02,.02,a+.02),new THREE.MeshStandardMaterial({color:0xb8553a,transparent:true,opacity:.35}));m.position.set(b/2,ce+.01,a/2);g.add(m)}
+ X.area={all:[{x0:.22,x1:E1-.2,z0:.22,z1:a-.22},{x0:.22,x1:b-.22,z0:.22,z1:E2-.2}]};const bx=[V(0,hh,0),V(0,0,0),V(E1-.1,0,0),V(E1-.1,0,a),V(0,0,E2-.1),V(b,0,E2-.1),V(E1*.8,.9,0),V(0,.9,E2*.8)];X.box=bx;X.az=PI/4;X.el=ceil?.5:.92}
+/* 量家具：三條捲尺 */
+function sceneItem(it,type){wipe(set);wipe(ghost);setItem(type,it);const w=it.w/100,h=it.h/100,d=it.d/100;floorR(set,-w/2-.75,w/2+.95,-d/2-.45,d/2+.6);baseR(set,-w/2-.75,w/2+.95,-d/2-.45,d/2+.6);itemG.position.set(0,h/2,0);itemG.quaternion.identity();redM.visible=false;
+ P1.visible=true;P2.visible=false;P1.position.set(w/2+.55,0,.05);P1.rotation.y=-.25;pose(P1,0,0);now3.A=null;now3.mode='item';now3.play=false;setTape(V(-w/2,h+.04,d/2),V(w/2,h+.04,d/2),false);
+ const T=(a,b,q)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),M.tape),l=a.distanceTo(b);m.position.copy(a).add(b).multiplyScalar(.5);m.scale.set(q===0?l:.035,q===1?l:.012,q===2?l:.035);m.castShadow=true;set.add(m);return m.position.clone()};
+ const n=v=>String(Math.round(v*10)/10);tag(0,T(V(-w/2,.012,d/2+.16),V(w/2,.012,d/2+.16),0),'寬 '+n(it.w),'sm',0,26);tag(1,T(V(-w/2-.14,.012,-d/2),V(-w/2-.14,.012,d/2),2),'深 '+n(it.d),'sm',-12,-8);tag(2,T(V(-w/2-.05,0,-d/2-.02),V(-w/2-.05,h,-d/2-.02),1),'高 '+n(it.h),'sm',-20,-14);
+ const f=boxPts(-w/2-.4,w/2+.8,0,Math.max(h,1.7),-d/2-.2,d/2+.35),az=-.36,el=.42,q=fit(f,az,el);now3.base={...q,az,el};now3.spot=null}
+/* 走道裡的人：每一刻都找一個站得下、又靠近家具的位置 */
+function tracks(X){const cells=[];const add=(r,tg)=>{if(!r)return;for(let x=r.x0;x<=r.x1+.001;x+=.14)for(let z=r.z0;z<=r.z1+.001;z+=.14)cells.push([x,z,tg])};if(X.kind==='corner'){for(const r of X.area.all)add(r,2)}else{add(X.area.hall,0);add(X.area.room,1)}
+ const N=X.F.length,A=[],B=[];const dist=(f,x,z)=>{const dx=x-f.c[0]/100,dz=z-f.c[1]/100,a=Math.abs(dx*f.u[0]+dz*f.u[1])-f.l/200,b=Math.abs(-dx*f.u[1]+dz*f.u[0])-f.w/200;return Math.hypot(Math.max(0,a),Math.max(0,b))-(a<0&&b<0?1:0)};let pa=null,pb=null;
+ for(let i=0;i<N;i+=5){const f=X.F[i].foot,g=X.F[Math.min(N-1,i+10)].foot,g0=X.F[Math.max(0,i-10)].foot;let dx=g.c[0]-g0.c[0],dz=g.c[1]-g0.c[1],q=Math.hypot(dx,dz)||1;dx/=q;dz/=q;const e=(f.l/2*Math.abs(dx*f.u[0]+dz*f.u[1])+f.w/2*Math.abs(-dx*f.u[1]+dz*f.u[0]))/100+.42;const want=(s)=>[f.c[0]/100+dx*e*s,f.c[1]/100+dz*e*s];
+  const best=(w,p,ok,o)=>{let b=null,bs=1e9;for(const c of cells){if(!ok(c[2]))continue;const d=dist(f,c[0],c[1]);if(d<.27)continue;if(o&&Math.hypot(c[0]-o[0],c[1]-o[1])<.55)continue;const s=Math.hypot(c[0]-w[0],c[1]-w[1])+(p?.9*Math.hypot(c[0]-p[0],c[1]-p[1]):0)+(X.kind==='corner'?2.5*Math.max(0,1.05-Math.hypot(c[0]-X.R.b/100,c[1]-X.R.a/100)):X.vert?0:c[1]>0&&Math.abs(c[0])<.95?1.6*(.95-Math.abs(c[0])):0);if(s<bs){bs=s;b=c}}return b||p||[0,0]};
+  pb=best(want(-1),pb,t=>t!==1);pa=best(want(1),pa,t=>X.kind==='corner'||(X.area.room?t===1:t===0),pb);A.push(pa);B.push(pb)}
+ const lerp=(T,k)=>{const x=k*(T.length-1),i=Math.min(T.length-2,Math.floor(x)),w=x-i;if(T.length<2)return T[0];return[mix(T[i][0],T[i+1][0],w),mix(T[i][1],T[i+1][1],w)]};for(const T of[A,B])for(let g=0;g<2;g++)for(let i=1;i<T.length-1;i++)T[i]=[(T[i-1][0]+T[i][0]*2+T[i+1][0])/4,(T[i-1][1]+T[i][1]*2+T[i+1][1])/4];X.who=k=>[lerp(A,k),lerp(B,k)]}
+
+/* 最窄的地方：捲尺要拉在哪兩點 */
+function tight(X,label){const f=X.F[X.ti],c=v=>v/100;X.label=label;X.tape=null;if(X.stuck){X.spot=f.p.clone();return}
+ if(X.kind==='corner'){const o=f.o,h=f.h,y=Math.min(c(h)+.02,1.13);if(X.R.h-h<=o.s+.02){const p=V(f.p.x,c(h),f.p.z);X.tape=[p,V(p.x,c(X.R.h),p.z)];X.ceil=true}
+  else{const a=X.R.a,b=X.R.b;if(o.E>=o.s-.01&&o.qs>.03&&o.qc>.03){/* 家具貼著外牆，整個空隙都在內牆角 */const p=V(o.hx/100,f.p.y,o.hy/100);X.F[X.ti].p=p;for(const[d,k]of[[1,.75],[2,.5],[3,.3],[4,.15]])for(const s of[-1,1]){const q=X.F[X.ti+d*s];if(q&&q.o)q.p.lerp(V(q.o.hx/100,q.p.y,q.o.hy/100),k)}X.tape=[V(b/100,y,a/100),V((b-o.qs*o.s)/100,y,(a-o.qc*o.s)/100)]}
+   else if(o.ey<=o.ex||o.qs<=.03){const z=(o.hy*2)/100;f.p.z=o.hy/100;X.tape=[V(f.p.x,y,z),V(f.p.x,y,a/100)]}else{f.p.x=o.hx/100;X.tape=[V(o.hx*2/100,y,f.p.z),V(b/100,y,f.p.z)]}}}
+ else if(X.roll){X.tape=null}
+ else{const dw=X.dw,near=(d)=>{for(let i=-9;i<=9;i++){const q=X.F[X.ti+i];if(q&&q.u&&q.by===0&&!X.vert&&q.lo>-1e5&&q.hi<1e5){const w=1-Math.abs(i)/10;q.p.x=mix(q.p.x,(q.lo+.2-dw/2)/100,w)}}};
+  if(f.by===3){if(X.vert){for(const q of X.F)q.p.x=-X.third/200;const x=X.it[X.P.x]/200-X.third/200;X.tape=[V(x,1,f.p.z),V(dw/200,1,f.p.z)]}else{const top=c(X.it[X.P.v]);X.tape=[V(.05,top,c(-X.t/2)),V(.05,c(Math.min(X.dh,X.ce)),c(-X.t/2))]}}
+  else if(f.by===0){near();if(X.vert){const x=X.it[X.P.x]/200;X.tape=[V(x,c(f.hw-f.s),c(-f.hq)),V(x,c(f.hw),c(-f.hq))]}else{const y=Math.min(c(X.it[X.P.v])+.015,1.15),z=c(-f.hq);X.tape=[V(c(f.hw-f.s-dw/2),y,z),V(c(f.hw-dw/2),y,z)]}}
+  else{const back=f.by===2,y=X.vert?.4:Math.min(c(X.it[X.P.v])+.015,1.15),z=back?-c(X.t+X.r):c(X.f),e=back?z+c(f.s):z-c(f.s),x=X.vert?X.it[X.P.x]/200:f.p.x;X.tape=[V(x,y,e),V(x,y,z)]}}
+ X.spot=X.tape?X.tape[0].clone().add(X.tape[1]).multiplyScalar(.5):f.p.clone()}
+/* 放一段搬法上去 */
+function showMove(kind,type,it,R,P,label,over){const X=makeAnim(kind,it,R,P);if(kind==='corner'&&!X.stuck){const f=X.F[X.ti];X.ceil=X.R.h-f.h<=f.o.s+.02}if(X.stuck&&kind==='corner')X.ceil=X.F[X.ti].h>X.R.h;noTags();wipe(set);tight(X,label);setItem(type,it);(kind==='corner'?sceneCorner:sceneDoor)(X);tracks(X);P1.visible=P2.visible=true;for(const p of[P1,P2])p.userData.init=true;
+ setGhost(it,X.stuck?null:X.F[X.ti]);{const f=X.F[X.ti],a=it.w/200,b=it.h/200,e=it.d/200;for(const p of boxPts(-a,a,-b,b,-e,e))X.box.push(p.applyQuaternion(f.q).add(f.p))}const q=fit(X.box,X.az,X.el);now3.base={...q,az:X.az,el:X.el};now3.spot=X.spot;now3.A=X;now3.mode='move';X.over=over;excess(over);setTape(X.tape?X.tape[0]:V(0,0,0),X.tape?X.tape[1]:V(0,0,1),!!X.tape);$('#play .bar i').style.left=`calc(${10+0}px + (100% - 20px) * ${X.pt})`;return X}
+// 多出來的那一截塗成紅色
+function excess(o){redM.visible=!!o&&!!now3.A&&now3.A.stuck;if(!redM.visible)return;const it=now3.it,k=o.k,cmv=Math.min(o.cm,it[k]*.9)/100,s={w:it.w/100+.012,h:it.h/100+.012,d:it.d/100+.012};s[k]=cmv;redM.scale.set(s.w,s.h,s.d);const c=V(0,0,0);c[{w:'x',h:'y',d:'z'}[k]]=(it[k]/100-cmv)/2+.004;redM.userData.c=c}
+const holdS={t:0,done:false};let rubT=0,rubN=0;
+function setP(p,scr=true){now3.p=clamp(p);if(scr)$('#scrub').value=Math.round(now3.p*1000)}
+function playMove(){if(!now3.A)return;setP(0);now3.play=true;holdS.t=0;holdS.done=false;for(const p of[P1,P2])p.userData.init=true;btn()}
+const btn=()=>{const b=$('#bPlay'),t=now3.play?'停一下':now3.p>.98||(now3.A&&now3.A.stuck&&now3.p>.95)?'再演一次':'演一次';if(b.textContent!==t)b.textContent=t};
+const tmp=V(0,0,0),tq=new THREE.Quaternion;
+function simFrame(dt,t){const X=now3.A,B=now3.base;let near=0;if(X){const N=X.F.length-1;if(now3.play){const d=Math.abs(now3.p-X.pt),slow=X.stuck?1:mix(.22,1,clamp(d/.07)),T=clamp(N/34,4,7);let np=now3.p+dt/T*slow;if(!X.stuck&&now3.p<=X.pt&&np>X.pt&&!holdS.done){np=X.pt+1e-6;holdS.t+=dt;if(holdS.t===dt){sfx.mid()}if(holdS.t>1.5)holdS.done=true;else{np=X.pt}}setP(np);rubT-=dt;if(rubT<0&&holdS.t===0||holdS.done&&rubT<0){rubT=.15;play('rub',.24+.1*Math.sin(t*7));/* 越窄，聲音越高 */if(++rubN%2===0){const q=X.F[Math.round(now3.p*N)].s,k=clamp(1-Math.max(0,q)/45);play('mar',['C4','D4','E4','G4','A4','C5','D5','E5','G5'][Math.round(k*8)],.34);if(rubN%8===0)play('bass',rubN%16?'G2':'C3',.4)}}
+   if(now3.p>=1){now3.play=false;if(X.stuck){play('thud',.9);playAt(.16,'thud',.6);X.shake=t;sfx.no()}else{sfx.ok();if(X.kind==='elevator')playAt(.5,'bell','E6',.5)}now3.onEnd&&now3.onEnd()}}
+  btn();const x=now3.p*N,i=Math.min(N-1,Math.floor(x)),w=x-i,a=X.F[i],b=X.F[i+1];itemG.position.lerpVectors(a.p,b.p,w);itemG.quaternion.slerpQuaternions(a.q,b.q,w);if(X.shake){const q=t-X.shake;if(q<.5&&q>=0){itemG.position.x+=Math.sin(q*70)*.018*(1-q*2)}}
+  if(redM.visible){redM.position.copy(redM.userData.c).applyQuaternion(itemG.quaternion).add(itemG.position);redM.quaternion.copy(itemG.quaternion)}
+  near=X.stuck?clamp((now3.p-.72)/.28)*.62:Math.exp(-(((now3.p-X.pt)/.075)**2));const passed=now3.p>=X.pt-.012;ghost.visible=!X.stuck&&passed&&Math.abs(now3.p-X.pt)>.03;const showT=!X.stuck&&passed&&!!X.tape;tapeM.visible=tapeE[0].visible=tapeE[1].visible=showT;
+  noTags();if(!X.stuck&&passed&&X.label)tag(0,X.spot,X.label,X.cls||'',K.W<860?30:60,K.W<860?-44:-70);if(X.stuck&&now3.p>.93&&X.over){tmp.copy(redM.position);tag(0,tmp.clone(),X.over.text,'no',0,K.W<860?-50:-80)}
+  const[pa,pb]=X.who(now3.p);[[P1,pa],[P2,pb]].forEach(([g,q])=>{const u=g.userData;if(u.init){g.position.set(q[0],0,q[1]);u.init=false}const ox=g.position.x,oz=g.position.z,k=1-Math.exp(-dt*9);g.position.x+=(q[0]-ox)*k;g.position.z+=(q[1]-oz)*k;const v=Math.hypot(g.position.x-ox,g.position.z-oz)/Math.max(dt,.001);u.w+=dt*(3+v*7);const dx=itemG.position.x-g.position.x,dz=itemG.position.z-g.position.z,ta=Math.atan2(dx,dz);let da=ta-g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));g.rotation.y+=da*k;const d=Math.hypot(dx,dz);pose(g,clamp(v/.8),X.stuck&&now3.p>=1?0:clamp(2.4-d))})}
+ if(B){const az=B.az+cam.ua,el=clamp(B.el+cam.ue,.08,1.5),z=near*(X&&X.stuck&&X.F[X.ti].p.y>1.3?.06:X&&!X.stuck&&(X.side||X.F[X.ti].p.y>.62)?(X.vert?.24:.12):K.W>=860?.36:.46),k=1-Math.exp(-dt*(now3.snap?1e3:5));now3.snap=false;tmp.copy(B.t);if(now3.spot)tmp.lerp(X&&X.stuck?itemG.position:now3.spot,near*(X&&X.stuck&&X.F[X.ti].p.y>1.3?.25:.8));cam.t.lerp(tmp,k);cam.d+=(B.d*(1-z)-cam.d)*k;cam.az+=(az-cam.az)*k;cam.el+=(el-cam.el)*k;const n=dirOf(cam.az,cam.el);K.camera.position.copy(cam.t).addScaledVector(n,cam.d);K.camera.lookAt(cam.t)}drawTags()}
+const refit=()=>{place();if(now3.A){const X=now3.A;now3.base={...fit(X.box,X.az,X.el),az:X.az,el:X.el}}else if(now3.mode==='item')sceneItem(now3.it,now3.type);now3.snap=true};
+/* ───── 資料：常見尺寸（只是參考，畫面上會寫「請自己量」）───── */
+const KINDS={sofa3:{n:'三人沙發',t:'sofa',w:210,d:88,h:76},sofa2:{n:'雙人沙發',t:'sofa',w:155,d:85,h:78},bed:{n:'雙人床墊',t:'bed',w:152,d:188,h:25,sub:{d:'長',h:'厚'}},bedL:{n:'加大床墊',t:'bed',w:182,d:188,h:28,sub:{d:'長',h:'厚'}},fridge:{n:'大冰箱',t:'fridge',w:91,d:74,h:180},ward:{n:'衣櫃',t:'ward',w:120,d:60,h:200},wash:{n:'洗衣機',t:'wash',w:62,d:65,h:102},desk:{n:'餐桌',t:'desk',w:150,d:80,h:75}};
+const ICO={sofa3:'M4 13V9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v4M2 14h4v4h20v-4h4v8H2zM6 22v2M26 22v2M16 7v11',sofa2:'M8 13V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4M5 14h4v4h14v-4h4v8H5zM9 22v2M23 22v2',bed:'M3 11h26v8H3zM3 15h26M10 11v8M22 11v8',bedL:'M2 9h28v11H2zM2 14h28M9 9v11M16 9v11M23 9v11',fridge:'M9 2h14v21H9zM9 10h14M12 5v3M12 13v5',ward:'M6 2h20v21H6zM16 2v21M14 12v2M18 12v2M8 23v2M24 23v2',wash:'M8 2h16v21H8zM8 7h16M20 4.5h1M16 19a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',desk:'M3 7h26v3H3zM6 10v13M26 10v13'};
+const DIM={w:'寬',d:'深',h:'高'},DIML={w:'寬度',d:'深度',h:'高度'},GN={door:'房門',corner:'轉角',elevator:'電梯'},GO=['door','corner','elevator'];
+const FIELD={item:[['w','寬','左右',5,400,20,300],['d','深','前後',5,400,10,220],['h','高','上下',5,400,10,240]],
+ door:[['w','門寬','最窄處',40,300,60,130],['h','門高','',150,350,180,250],['front','門前','到對面牆',40,900,60,300],['back','門後','到對面牆',40,900,60,400]],
+ corner:[['a','第一段','走廊寬',40,500,60,220],['b','第二段','走廊寬',40,500,60,220],['h','天花板','高度',150,500,190,320]],
+ elevator:[['dw','門寬','開到底',40,300,60,140],['dh','門高','',150,350,180,250],['w','車廂寬','',50,500,80,220],['d','車廂深','',50,500,80,250],['h','車廂高','',150,500,190,300]],
+ set:[['pad','留給手','和包材',0,20,0,10],['t','牆厚','',0,60,0,30],['hall','門外','天花板高',180,500,200,320]]};
+const PRE={door:[['房間門','80×205',{w:80,h:205}],['寬一點','90×210',{w:90,h:210}],['大門','100×210',{w:100,h:210}],['浴室門','70×200',{w:70,h:200}]],
+ corner:[['老公寓','90／90',{a:90,b:90,h:260}],['一般','110／110',{a:110,b:110,h:250}],['大樓','140／150',{a:140,b:150,h:240}]],
+ elevator:[['小台','105×115',{dw:80,dh:210,w:105,d:115,h:220}],['中台','140×110',{dw:80,dh:210,w:140,d:110,h:230}],['大台','160×135',{dw:90,dh:210,w:160,d:135,h:230}],['貨梯','180×240',{dw:120,dh:210,w:180,d:240,h:240}]]};
+const DEF=()=>({kind:'sofa3',item:{w:210,d:88,h:76},door:{on:true,w:90,h:210,front:120,back:300},corner:{on:true,a:110,b:110,h:250},elevator:{on:true,dw:80,dh:210,w:140,d:110,h:230},set:{pad:2,t:10,hall:240}});
+const st=DEF();if(!demo){const o=store.get('sofa-fit',null);if(o&&typeof o==='object'){if(KINDS[o.kind]||o.kind==='')st.kind=o.kind;for(const g of['item','door','corner','elevator','set'])if(o[g])for(const f of FIELD[g]){const v=o[g][f[0]];if(typeof v==='number'&&v>=f[3]&&v<=f[4])st[g][f[0]]=v}for(const g of GO)if(o[g]&&typeof o[g].on==='boolean')st[g].on=o[g].on}}
+let saveT=0;const save=()=>{saveT=30};
+const n1=v=>String(Math.round(v*10)/10),fl=v=>v>=10?String(Math.floor(v+1e-6)):String(Math.floor(v*2+1e-6)/2);
+const kindT=()=>KINDS[st.kind]?KINDS[st.kind].t:'box',roomOf=g=>g==='door'?{...st.door,t:st.set.t,hall:st.set.hall}:g==='corner'?{...st.corner}:{...st.elevator,t:st.set.t,hall:st.set.hall};
+
+/* ───── 算 ───── */
+const res={},mx={};let ver=0;
+// 立起來的途中，對角線會比家具還高
+const raise=(it,P)=>{const v=P.mode==='plan'?P.v:P.mode==='vert'?P.l:null;if(!v||v==='h')return 0;const[a,b]=C.others(v);if(it[v]<Math.max(it[a],it[b]))return 0;return Math.hypot(it[v],Math.min(it[a],it[b]))};
+// 先挑省力又寬鬆的，沒有才挑剩最多的
+function pickPose(A,pad){const ok=A.filter(c=>c.s>=pad-1e-6),good=ok.filter(c=>!c.hit);for(const v of['h','d','w']){const c=good.find(c=>c.v===v&&c.mode==='plan'&&c.s>=pad+5);if(c)return c}return good.sort((a,b)=>b.s-a.s)[0]||ok[0]||A[0]}
+// 卡住時要演哪一種搬法：先把多的那一邊改小、看那時候怎麼搬，再用原本的大小照著搬一次，就會卡在多出來的地方
+function stuckPose(g,o){const it=st.item,R=roomOf(g),pad=st.set.pad,i2={...it,[o.k]:o.max},A=C.run(g,i2,R,pad,true).全部.map(c=>({...c,hit:raise(i2,c)>(g==='corner'?R.h:R.hall)})),P={...pickPose(A,pad)},fx=P.mode==='plan'?P.v:P.x;[P.l,P.sh]=C.LS(it,fx);if(P.mode==='vert')P.v=P.l;if(g==='corner')P.g=C.cornerPlan(it[P.l],it[P.sh],R.a,R.b);else if(P.path==='side')P.path='turn';return P}
+function judge(g){const it=st.item,R=roomOf(g),pad=st.set.pad,o=C.run(g,it,R,pad,true),[,RR]=C.prep(g,it,R),ceil=g==='corner'?R.h:R.hall;const A=o.全部.map(c=>({...c,up:raise(it,c),hit:raise(it,c)>ceil}));const r={g,o,R:RR,pad};const P=pickPose(A,pad);r.P=P;r.s=P.s;r.alt=A.filter(c=>c.how!==P.how&&c.s>=pad&&!c.hit);
+ if(P.s>=pad-1e-6)r.t=P.hit?'mid':P.s>=pad+3?'ok':'mid';else if(P.s>=0)r.t='mid';else{r.t='no';if(o.抬高&&o.抬高.可以試){r.t='mid';r.lift=true;r.P=o.抬高.pose;r.s=o.抬高.pose.s}}return r}
+const keyOf=(g,k)=>JSON.stringify([g,k,C.others(k).map(q=>st.item[q]),roomOf(g),st.set.pad]);
+// 只改一邊的話，最多可以幾公分（用平常的算法一公分一公分找）
+const maxOf=(g,k)=>mx[keyOf(g,k)];
+const jobs=()=>{for(const g of GO)if(st[g].on&&res[g].t==='no'&&['w','d','h'].every(k=>maxOf(g,k)!==undefined)&&over(g).none&&mx[sKey(g)]===undefined)return[g,'s'];for(const g of GO)if(st[g].on)for(const k of['w','d','h'])if(maxOf(g,k)===undefined)return[g,k];return null};
+function work(){const j=jobs();if(!j)return false;if(Object.keys(mx).length>600)for(const k in mx)delete mx[k];if(j[1]==='s'){let a=5,b=100;while(b-a>1){const m=(a+b)>>1;S.fits(j[0],scaled(m/100),roomOf(j[0]),st.set.pad)?a=m:b=m}mx[sKey(j[0])]=a/100;return true}mx[keyOf(...j)]=S.longest(j[0],st.item,roomOf(j[0]),st.set.pad,j[1],1,400);return true}
+const over=g=>{let b=null;for(const k of['w','d','h']){const m=maxOf(g,k);if(m===undefined)return null;const d=Math.ceil(st.item[k]-m);if(m>=20&&m>st.item[k]*.6&&d>0&&(!b||d<b.cm))b={k,cm:d,max:m}}return b||{none:true}};
+// 只改一邊救不了的時候：三邊一起縮，大約要多小
+const sKey=g=>JSON.stringify(['s',g,st.item,roomOf(g),st.set.pad]),scaled=k=>({w:Math.floor(st.item.w*k),d:Math.floor(st.item.d*k),h:Math.floor(st.item.h*k)});
+const allMax=k=>{let m=400;for(const g of GO)if(st[g].on){const v=maxOf(g,k);if(v===undefined)return undefined;m=Math.min(m,v)}return m};
+const onG=()=>GO.filter(g=>st[g].on);
+function calcAll(){ver++;for(const g of GO)res[g]=judge(g)}
+const rank={no:0,mid:1,ok:2};const worst=()=>{const l=onG();return l.length?l.slice().sort((a,b)=>rank[res[a].t]-rank[res[b].t]||res[a].s-res[b].s)[0]:null};
+const WH={door:'房門',corner:'走廊轉角',elevator:'電梯'};
+function words(g){if(!g)return{t:'mid',a:'還沒開關卡',b:'房門、轉角、電梯至少開一個',c:''};const r=res[g],cm=fl(Math.max(0,r.s)),sm=cm==='0'?'不到 0.5':cm;
+ if(r.t==='no'){const o=over(g);const b=!o?'正在算多了幾公分…':o.none?'三邊都太大':`${DIML[o.k]}多 ${o.cm} 公分`;return{t:'no',a:'卡在'+WH[g],b,c:o&&!o.none?`${DIML[o.k]}最多買 ${o.max} 公分（已留 ${n1(r.pad)} 公分）。`:o&&mx[sKey(g)]?(q=>`大約要 寬 ${q.w}×深 ${q.d}×高 ${q.h} 才行。`)(scaled(mx[sKey(g)])):r.o.說明||''}}
+ if(r.lift)return{t:'mid',a:'平著轉不過去',b:`一頭抬高 ${Math.round(r.P.deg)} 度才行`,c:`抬高後最窄剩 ${sm} 公分，要多找人幫忙。`};
+ if(r.s<r.pad-1e-6)return{t:'mid',a:'很緊，再量一次',b:`${WH[g]}只剩 ${sm} 公分`,c:`比你要留的 ${n1(r.pad)} 公分還少。${r.P.how}。`};
+ if(r.P.hit)return{t:'mid',a:'很緊，再量一次',b:`立起來的途中要 ${Math.ceil(r.P.up)} 公分高`,c:'天花板不夠高的話，會先頂到。要在挑高的地方先立好。'};
+ return{t:r.t,a:r.t==='ok'?'搬得進去':'搬得進去，但是很緊',b:`最窄的地方剩 ${sm} 公分`,c:`${r.P.how}。`}}
+
+/* ───── 畫面 ───── */
+const h=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p)k==='class'?e.className=p[k]:k.startsWith('on')?e[k]=p[k]:p[k]!==undefined&&p[k]!==false&&e.setAttribute(k,p[k]===true?'':p[k]);for(const x of c.flat())if(x!==null&&x!==undefined)e.append(x);return e};
+const put=(e,...c)=>{e.append(...c.flat(3).filter(x=>x!==null&&x!==undefined));return e};
+const svg=(d,vb='0 0 32 26')=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox',vb);s.setAttribute('aria-hidden','true');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);s.append(p);return s};
+let tab='item';const TABS=[['item','家具'],['door','房門'],['corner','轉角'],['elevator','電梯'],['result','結果'],['game','試搬']];
+const navB={};for(const[k,n]of TABS){const b=h('button',{type:'button',role:'tab','data-k':k,onclick:()=>{play('knock','E4',.4);go(k)}},n,h('i'));navB[k]=b;$('#nav').append(b)}
+// 讀數字：全形、單位、台尺、公尺、貼一大串都要能處理
+function readNum(s){s=String(s).slice(0,300).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[．。]/g,'.').replace(/[－—–−]/g,'-').replace(/(\d),(?=\d{3})/g,'$1').trim();if(!s)return{e:'空的'};
+ const U={公尺:100,米:100,m:100,公分:1,cm:1,mm:.1,毫米:.1,公釐:.1,台尺:30.3,尺:30.3},junk=s.replace(/公尺|公分|公釐|毫米|台尺|cm|mm|寬|深|高|長|厚|[米尺mx×X*＊✕\d\s.,，、:：／\/\-約]/gi,'');const L=[...s.matchAll(/(-?\d+(?:\.\d+)?)\s*(公尺|米|公分|cm|mm|毫米|公釐|台尺|尺|m)?/gi)];if(!L.length)return{e:'字'};if(junk.length>3||L.length>6)return{e:'亂'};
+ const u=m=>U[(m[2]||'').toLowerCase()]||(L.length>1&&!m[2]&&U[(L[L.length-1][2]||'').toLowerCase()])||1;return{v:parseFloat(L[0][1])*u(L[0]),all:L.map(m=>Math.abs(parseFloat(m[1])*u(m))),u:u(L[0]),neg:L[0][1][0]==='-'}}
+let rowsNow=[];
+function row(g,f){const[k,name,sub,lo,hi,a,b]=f,obj=st[g],nm=name+(sub&&g==='corner'?sub:'');const s2=g==='item'&&KINDS[st.kind]&&KINDS[st.kind].sub&&KINDS[st.kind].sub[k]||sub;
+ const inp=h('input',{type:'text',inputmode:'decimal',autocomplete:'off',maxlength:60,'aria-label':nm+'，公分',id:`f-${g}-${k}`}),rg=h('input',{type:'range',min:a,max:b,step:g==='set'&&k==='pad'?.5:1,'aria-label':nm+'拉桿',id:`r-${g}-${k}`}),msg=h('p',{class:'msg',role:'status'});
+ const el=h('div',{class:'row'},h('label',{for:`f-${g}-${k}`},name,s2?h('small',{},s2):null),inp,rg,msg);
+ const show=()=>{if(document.activeElement!==inp)inp.value=n1(obj[k]);rg.value=clamp(obj[k],a,b)};const say=t=>{msg.textContent=t;el.classList.toggle('bad',!!t)};
+ const set=(v,quiet)=>{v=Math.round(v*10)/10;if(v===obj[k])return;obj[k]=v;if(g==='item'){const q=KINDS[st.kind];if(!q)st.kind=''}changed(g,quiet)};
+ inp.oninput=()=>{const r=readNum(inp.value);if(r.e==='空的'){say('');return}if(r.e){say(r.e==='亂'?`看不懂這一串，${name}只要打一個數字，例如 ${n1(obj[k])}`:`${name}請打數字，例如 ${n1(obj[k])}`);return}
+  if(g==='item'&&r.all.length===3&&r.all.every(v=>v>=5&&v<=400)){['w','d','h'].forEach((q,i)=>st.item[q]=Math.round(r.all[i]*10)/10);inp.blur();changed(g);for(const x of rowsNow)x.show();say('看到三個數字，已經照順序填進寬、深、高');return}
+  if(r.neg){say(`${name}不能是負的，請打 ${lo} 到 ${hi}`);return}if(r.v<lo){say(`${name}最少 ${lo} 公分`);return}if(r.v>hi){say(`${name}最多 ${hi} 公分，是不是多打了一個 0？`);return}say(r.all.length>1?`看到 ${r.all.length} 個數字，先用第一個 ${n1(r.v)}`:r.u!==1?`換算成 ${n1(r.v)} 公分`:'');set(r.v);rg.value=clamp(obj[k],a,b)};
+ inp.onfocus=()=>{setTimeout(()=>{try{inp.select()}catch(e){}},30)};inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()};
+ inp.onblur=()=>{const r=readNum(inp.value);if(r.e==='空的')say(`沒有填，先用 ${n1(obj[k])} 公分算`);else if(el.classList.contains('bad')&&!msg.textContent.startsWith('看到')&&!msg.textContent.startsWith('換算'))say(msg.textContent.replace(/([^？。])$/,'$1。')+`先用 ${n1(obj[k])} 公分算`);inp.value=n1(obj[k]);settle()};
+ let last=null;rg.oninput=()=>{const v=+rg.value;if(v!==last){last=v;play('tick',.35)}say('');set(v);inp.value=n1(obj[k])};rg.onchange=()=>settle();
+ const o={g,k,el,show,say};rowsNow.push(o);show();return el}
+const preset=g=>h('div',{class:'pre'},PRE[g].map(([n,s,v])=>{const b=h('button',{type:'button','data-p':n,onclick:()=>{sfx.tap();Object.assign(st[g],v);changed(g);for(const x of rowsNow)x.show();settle()}},n,h('small',{},s));b._on=()=>Object.keys(v).every(k=>st[g][k]===v[k]);return b}));
+const NOTE=()=>[h('p',{class:'tip'},'把家具當成長方體估算。沒有算把手、消防箱、樓梯扶手，也沒有算人站的位置。'),h('p',{class:'tip'},'預設都是常見的大小，不是你家的。買之前請自己量，量最窄的地方。')];
+function build(){const B=$('#body');rowsNow=[];B.textContent='';put(B,h('div',{id:'title'},'沙發搬得進去嗎'));
+ if(tab==='item'){put(B,h('div',{class:'kinds'},Object.entries(KINDS).map(([k,q])=>h('button',{type:'button','data-k':k,'aria-pressed':'false',onclick:()=>{sfx.tap();st.kind=k;Object.assign(st.item,{w:q.w,d:q.d,h:q.h});changed('item');build();settle()}},svg(ICO[k]),q.n))),FIELD.item.map(f=>row('item',f)),h('p',{class:'tip'},'單位是公分。可以直接貼「210x88x76」。'),NOTE())}
+ else if(GO.includes(tab)){const g=tab,s=h('button',{type:'button',class:'sw',role:'switch',id:'sw',onclick:()=>{sfx.tap();st[g].on=!st[g].on;changed(g);build();settle()}},{door:'要過這道門',corner:'要轉這個彎',elevator:'要搭電梯'}[g],h('span'));put(B,s,h('div',{id:'gb'},preset(g),FIELD[g].map(f=>row(g,f))),h('div',{id:'more'}),NOTE());
+  if(g==='elevator')put(B,h('p',{class:'tip'},'電梯門當成開在正中間。門開在旁邊的，請到現場再量。'))}
+ else if(tab==='result')put(B,h('div',{id:'more'}));
+ else gameUI(B);paint();$('#sheet').scrollTop=0}
+// 可以做的事
+function todo(g){const r=res[g],it=st.item,R=roomOf(g),pad=st.set.pad,l=[];if(r.t==='ok'||(r.t==='mid'&&r.s>=pad)){l.push(`${r.P.how}。`);if(r.P.up)l.push(`要先把它立起來，立的途中最高會到 ${Math.ceil(r.P.up)} 公分。`);if(r.alt.length)l.push('另一種也行：'+r.alt[0].how+`（剩 ${fl(r.alt[0].s)} 公分）。`);if(r.t==='mid')l.push('包材先拆掉再搬，最窄的地方再量一次。');if(kindT()==='fridge'&&r.P.v!=='h')l.push('冰箱躺著搬過之後，先站著放半天再插電。');return l}
+ if(r.lift)l.push(`平著卡住。把一頭抬高大約 ${Math.round(r.P.deg)} 度，影子變短就轉得過。`);
+ const t=kindT();if(t==='sofa'||t==='desk'){const m=maxOf(g,'h'),d=m===undefined?99:Math.ceil(it.h-m);if(d>0&&d<=15&&m>=20)l.push(`椅腳拆得掉的話，高度少 ${d} 公分就過得去。`)}
+ if(g==='door'&&r.s<pad&&C.run('door',it,{...R,w:R.w+3.5},pad).ok)l.push('把門片整個拆下來，門通常會寬 3 到 4 公分，這樣就夠了。');
+ const m=['w','d','h'].map(k=>[k,maxOf(g,k)]).filter(([k,v])=>v!==undefined&&v>=20&&v<it[k]&&v>it[k]*.6);if(m.length)l.push('換小一號（只改其中一邊）：'+m.map(([k,v])=>`${DIML[k]}最多 ${v}`).join('，或')+' 公分。');else if(mx[sKey(g)]!==undefined){const q=scaled(mx[sKey(g)]);l.push(`只改一邊不夠，要整個換小：大約 寬 ${q.w}×深 ${q.d}×高 ${q.h} 以內。`)}
+ if(r.o.說明)l.push(r.o.說明+'。');if(g==='elevator')l.push('問管理室有沒有貨梯，或請搬家公司估走樓梯、吊車。');if(g==='corner'&&!r.lift)l.push('看看能不能走另一個方向，或拆成幾件再搬。');return l}
+function maxUI(){const w=['w','d','h'].map(k=>[k,allMax(k)]);return h('div',{class:'max'},w.map(([k,v])=>h('button',{type:'button','data-max':k,disabled:v===undefined||v<5||v===st.item[k]||v>=400,'aria-label':`把${DIML[k]}改成 ${v} 公分`,onclick:()=>{sfx.tap();st.item[k]=v;changed('item');settle();toast(`${DIML[k]}改成 ${v} 公分`,1.2,'#1d3a31')}},DIML[k],h('b',{},v===undefined?'…':v>=400?'不限':v<5?'不行':String(v)),v===undefined||v>=400||v<5?'':v===st.item[k]?'剛剛好':'點我換成這個')))}
+let copyBox=false;const shareText=()=>{const g=worst(),w=words(g);return[`【沙發搬得進去嗎】${KINDS[st.kind]?KINDS[st.kind].n:'家具'} 寬${n1(st.item.w)}×深${n1(st.item.d)}×高${n1(st.item.h)} 公分`,`結果：${w.a}，${w.b}`,...onG().map(k=>`${GN[k]}：${words(k).a}，${words(k).b}`),'最大可以買到（只改一邊）：'+['w','d','h'].map(k=>DIM[k]+(allMax(k)>=400?'不限':allMax(k)??'…')).join('、')+' 公分','用長方體估算，沒算把手、消防箱、樓梯扶手和人站的位置。買之前請再量一次。'].join('\n')};
+function moreUI(){const m=$('#more');if(!m)return;const y=m.scrollTop;m.textContent='';
+ if(tab==='result'){const l=onG();if(!l.length)put(m,h('p',{class:'tip'},'到房門、轉角、電梯打開你家有的關卡，這裡就會有結果。'));
+  put(m,h('ul',{class:'gates'},GO.map(g=>{const on=st[g].on,w=on?words(g):null;return h('li',{},h('button',{type:'button',class:on?w.t:'off','data-g':g,onclick:()=>{sfx.tap();if(!on){go(g);return}showGate(g);playMove()}},h('b',{},GN[g]),h('span',{},on?w.b:'沒有這一關'),h('em',{},on?{ok:'可以',mid:'很緊',no:'卡住'}[w.t]:'關')))})));
+  const g=worst();if(g){put(m,h('h3',{},res[g].t==='no'?'可以做的事':'怎麼搬'),h('ul',{class:'todo'},(res[g].t==='ok'?l.map(k=>`${GN[k]}：${res[k].P.how}。`):todo(g)).map(t=>h('li',{},t))),h('h3',{},'最大可以買到幾公分'),maxUI(),h('p',{class:'tip'},'每一格都是只改那一邊，其他兩邊不變。'))}
+  put(m,h('h3',{},'留多少空隙'),row('set',FIELD.set[0]),row('set',FIELD.set[1]),row('set',FIELD.set[2]),h('p',{class:'tip'},'牆厚和門外天花板，只有斜著進門時才會用到。'),h('div',{class:'act'},h('button',{type:'button',id:'copy',onclick:doCopy},'複製給家人'),h('button',{type:'button',class:'sub',id:'reset',onclick:doReset},'全部重來')),copyBox?h('textarea',{class:'copy',readonly:true,'aria-label':'結果文字'},shareText()):null,h('h3',{},'請注意'),NOTE())}
+ else if(st[tab]&&st[tab].on)put(m,h('h3',{},res[tab].t==='no'?'可以做的事':'怎麼搬'),h('ul',{class:'todo'},todo(tab).map(t=>h('li',{},t))))}
+async function doCopy(){sfx.tap();const t=shareText();try{await navigator.clipboard.writeText(t);toast('已經複製，貼給家人吧',1.6,'#17774b')}catch(e){copyBox=true;moreUI();const a=$('textarea.copy');if(a){a.focus();a.select()}toast('請長按文字複製',1.6,'#1d3a31')}}
+let sure=0;function doReset(){sfx.tap();const b=$('#reset');if(sure<=0){sure=180;b.textContent='再按一次就清掉';return}sure=0;const d=DEF();for(const k in d)typeof d[k]==='object'?Object.assign(st[k],d[k]):st[k]=d[k];changed('set');build();settle();toast('已經回到預設',1.2,'#1d3a31')}
+function paint(){for(const g of GO){const w=st[g].on?words(g):null;navB[g].className=w?w.t:'';navB[g].lastChild.textContent=!w?'關':res[g].t==='no'?'卡住':res[g].lift?'要抬高':'剩 '+(fl(Math.max(0,res[g].s)))}
+ const g0=worst(),w0=words(g0);navB.result.className=w0.t;navB.result.lastChild.textContent=!g0?'':{ok:'可以',mid:'很緊',no:'卡住'}[w0.t];for(const[k]of TABS)navB[k].setAttribute('aria-selected',k===tab);
+ const g=GO.includes(tab)&&st[tab].on?tab:g0,off=GO.includes(tab)&&!st[tab].on,w=off?{t:'mid',a:`${GN[tab]}沒有算進去`,b:'打開下面的開關就會算',c:''}:words(g);const v=$('#verdict');v.className=w.t;const H=v.querySelector('h1'),s=w.a+'|'+w.b;if(H.dataset.s!==s){H.dataset.s=s;H.textContent='';H.append(w.a,h('b',{},w.b))}v.querySelector('p').textContent=w.c;
+ for(const b of document.querySelectorAll('.kinds button')){const on=b.dataset.k===st.kind;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}for(const b of document.querySelectorAll('.pre button'))b.classList.toggle('on',b._on());const sw=$('#sw');if(sw){sw.setAttribute('aria-checked',st[tab].on);sw.lastChild.textContent=st[tab].on?'開':'關';$('#gb').classList.toggle('off',!st[tab].on)}moreUI()}
+
+/* ───── 流程 ───── */
+let dirty=false,show1=null,wantPlay=false;
+function changed(){const k=KINDS[st.kind];if(st.kind&&k&&!sameKind())0;dirty=true;save()}
+const sameKind=()=>true;
+function settle(){wantPlay=true;dirty=true}
+function showGate(g){show1=g;const r=res[g];if(!r)return;const o=r.t==='no'?over(g):null,lab=r.t==='no'?'':`剩 ${fl(Math.max(0,r.s))==='0'?'不到 0.5':fl(Math.max(0,r.s))} 公分`;let P=r.P;if(o&&!o.none)P=stuckPose(g,o);const X=showMove(g,kindT(),st.item,r.R,P,lab,o&&!o.none?{...o,text:`${DIML[o.k]}多 ${o.cm} 公分`}:o&&o.none?{k:'w',cm:0,text:'這裡過不去'}:null);setP(X.stuck?1:X.pt+.0005);now3.play=false;holdS.done=true;$('#play').style.visibility='visible'}
+function showTab(){if(tab==='game')return;if(tab==='item'){sceneItem(st.item,kindT());$('#play').style.visibility='hidden'}else{const g=GO.includes(tab)?tab:(show1&&st[show1].on&&show1!=='x'?show1:worst());if(tab==='result'&&!g){sceneItem(st.item,kindT());$('#play').style.visibility='hidden'}else showGate(g)}}
+function go(k){if(tab==='game'&&k!=='game')gameOff();tab=k;cam.ua=cam.ue=0;if(k==='result')show1=worst();build();if(k==='game'){gameOn();return}showTab();now3.snap=true;if(k!=='item'&&now3.A)playMove()}
+let settleT=0;
+function uiFrame(){if(sure>0&&--sure===0){const b=$('#reset');if(b)b.textContent='全部重來'}if(saveT>0&&--saveT===0&&!demo)store.set('sofa-fit',st);
+ if(dirty){dirty=false;calcAll();paint();if(tab!=='game')showTab();settleT=wantPlay?24:0;if(!wantPlay)settleT=0;wantPlay=false}
+ else if(work()){paint();if(tab!=='game'&&now3.A&&now3.A.stuck&&!now3.A.over&&over(now3.A.kind)){const p=now3.play,q=now3.p;showGate(now3.A.kind);if(p){playMove();setP(Math.min(q,.3))}}}
+ if(settleT>0&&--settleT===0&&now3.A&&tab!=='game')playMove()}
+$('#bPlay').onclick=()=>{sfx.tap();if(now3.play){now3.play=false;return}if(now3.p<.97&&now3.p>.02&&!(now3.A&&!now3.A.stuck&&Math.abs(now3.p-now3.A.pt)<.01)){now3.play=true;return}playMove()};
+$('#scrub').oninput=e=>{now3.play=false;holdS.done=true;setP(+e.target.value/1000,false);play('tick',.2)};
+/* ───── 試搬：用手指拖沙發，Rapier 真的會撞牆 ───── */
+const LV=[{n:'暖身',f:[[0,0],[140,0],[140,380],[400,380],[400,520],[0,520]],s:[150,75],t:'sofa',at:[70,95],goal:[222,380,400,520],par:[8,14]},
+{n:'三人沙發',f:[[0,0],[138,0],[138,388],[420,388],[420,526],[0,526]],s:[190,80],t:'sofa',at:[69,108],goal:[190,388,420,526],par:[12,20]},
+{n:'兩個彎',f:[[0,0],[132,0],[132,195],[400,195],[400,560],[268,560],[268,327],[0,327]],s:[165,72],t:'sofa',at:[66,95],goal:[268,365,400,560],par:[16,28]},
+{n:'進房門',f:[[0,0],[140,0],[140,325],[152,325],[152,180],[420,180],[420,560],[152,560],[152,430],[140,430],[140,560],[0,560]],s:[170,62],t:'sofa',at:[70,100],goal:[153,180,420,560],par:[16,30]},
+{n:'擠電梯',f:[[0,0],[400,0],[400,270],[255,270],[255,282],[290,282],[290,427],[110,427],[110,282],[145,282],[145,270],[0,270]],s:[155,50],t:'sofa',at:[200,95],goal:[110,282,290,427],par:[16,30],lift:true},
+{n:'別吵醒貓',f:[[0,0],[142,0],[142,378],[258,378],[258,0],[400,0],[400,520],[0,520]],s:[178,72],t:'sofa',at:[71,100],goal:[258,0,400,215],par:[22,38],cat:[205,496],box:[[330,452,40],[372,330,36],[290,300,34]]},
+{n:'你家轉角',mine:true}];
+window.__levels=LV;
+const gm=new THREE.Group;gm.visible=false;K.scene.add(gm);const gs={on:false,i:0,body:null,objs:[],t:0,run:false,hits:0,done:false,L:null,drag:null,cool:0,okT:0};
+const hold=new THREE.Mesh(new THREE.TorusGeometry(.1,.022,10,30),new THREE.MeshBasicMaterial({color:0x1d3a31}));hold.rotation.x=PI/2;const fingerD=new THREE.Mesh(new THREE.CircleGeometry(.09,30),new THREE.MeshBasicMaterial({color:0xf6c22f}));fingerD.rotation.x=-PI/2;const rope=new THREE.Mesh(new THREE.BoxGeometry(.03,.012,1),new THREE.MeshBasicMaterial({color:0x1d3a31}));gm.add(hold,fingerD,rope);const gsG=new THREE.Group;gm.add(gsG);
+const inPoly=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[p,q]=P[j];if((b>y)!==(q>y)&&x<(p-a)*(y-b)/(q-b)+a)c=!c}return c};
+// 地板以外都是牆：切成格子再併成大塊，沙發滑過去才不會卡在接縫
+function solids(P,m=22){const xs=[...new Set(P.map(p=>p[0]))].sort((a,b)=>a-b),ys=[...new Set(P.map(p=>p[1]))].sort((a,b)=>a-b);xs.unshift(xs[0]-m);xs.push(xs[xs.length-1]+m);ys.unshift(ys[0]-m);ys.push(ys[ys.length-1]+m);const nx=xs.length-1,ny=ys.length-1,g=[];for(let i=0;i<nx;i++){g.push([]);for(let j=0;j<ny;j++)g[i].push(!inPoly(P,(xs[i]+xs[i+1])/2,(ys[j]+ys[j+1])/2))}const out=[];
+ // 每一格往左右、上下各延伸到底，重複沒關係：牆不會動
+ const seen=new Set;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)if(g[i][j]){let a=i,b=i;while(a>0&&g[a-1][j])a--;while(b<nx-1&&g[b+1][j])b++;let c=j,d=j;while(c>0&&g[i][c-1])c--;while(d<ny-1&&g[i][d+1])d++;for(const r of[[xs[a],ys[j],xs[b+1],ys[j+1]],[xs[i],ys[c],xs[i+1],ys[d+1]]]){const k=r.join();if(!seen.has(k)){seen.add(k);out.push(r)}}}return out}
+function myLevel(){const it=st.item,P=res.corner.P.mode==='lift'?res.corner.o.pose:res.corner.P,L=it[P.l],W=it[P.sh],a=st.corner.a,b=st.corner.b,e=Math.min(400,L+90);return{n:'你家轉角',f:[[0,0],[a,0],[a,e],[a+e,e],[a+e,e+b],[0,e+b]],s:[L,W],t:P.v==='h'?kindT():'as',P,at:[a/2,L/2+12],goal:[a+Math.max(20,e-L-40),e,a+e,e+b],par:[15,30],bad:res.corner.t==='no'||res.corner.lift||L>a+e-20}}
+function gameClear(){for(const o of gs.objs)K.remove(o);gs.objs=[];gs.body=null;gsG.traverse(o=>{if(o.isMesh)o.geometry.dispose()});gsG.clear()}
+function loadLevel(i){gameClear();gs.i=i;const L=gs.L=LV[i].mine?myLevel():LV[i],P=L.f;Object.assign(gs,{t:0,run:false,hits:0,done:false,drag:null,cool:0,okT:0,door:0});closePanel();
+ const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),B=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],m=22,Hh=.5;gs.B=B;
+ const sh=new THREE.Shape([[B[0]-m,B[1]-m],[B[2]+m,B[1]-m],[B[2]+m,B[3]+m],[B[0]-m,B[3]+m]].map(p=>new THREE.Vector2(p[0]/100,p[1]/100)));sh.holes.push(new THREE.Path(P.map(p=>new THREE.Vector2(p[0]/100,p[1]/100))));const w=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:Hh,bevelEnabled:false}),[M.hatch,M.mint]);w.rotation.x=-PI/2;w.castShadow=w.receiveShadow=true;gsG.add(w);floorR(gsG,B[0]/100,B[2]/100,-B[3]/100,-B[1]/100);baseR(gsG,(B[0]-m)/100,(B[2]+m)/100,-(B[3]+m)/100,-(B[1]-m)/100);
+ for(const r of solids(P))gs.objs.push(K.add({shape:'box',size:[(r[2]-r[0])/100,1,(r[3]-r[1])/100],pos:[(r[0]+r[2])/200,.5,-(r[1]+r[3])/200],type:'fix',rest:.12,fric:.12,tag:'wall'}));
+ const G=L.goal,gx=(G[0]+G[2])/200,gz=-(G[1]+G[3])/200,gw=(G[2]-G[0])/100,gh=(G[3]-G[1])/100,gt=tex(512,512,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle='rgba(246,194,47,.30)';c.fillRect(0,0,W,H);c.strokeStyle='#d39a12';c.lineWidth=16;c.setLineDash([44,26]);c.strokeRect(12,12,W-24,H-24)}),gp=new THREE.Mesh(new THREE.PlaneGeometry(gw-.06,gh-.06),new THREE.MeshBasicMaterial({map:gt,transparent:true,depthWrite:false}));gp.rotation.x=-PI/2;gp.position.set(gx,.004,gz);gsG.add(gp);
+ const ls=Math.min(.9,gw*.62),lt=new THREE.Mesh(new THREE.PlaneGeometry(ls,ls*.32),new THREE.MeshBasicMaterial({map:tex(384,123,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle='#6b4a00';c.font='900 92px "PingFang TC","Microsoft JhengHei",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('放這裡',W/2,H/2+6)}),transparent:true,depthWrite:false}));lt.rotation.x=-PI/2;lt.position.set(gx,.008,gz);gsG.add(lt);gs.lt=lt;
+ if(L.lift){gs.lift=[-1,1].map(s=>blk(gsG,0,.45,0,Hh+.02,-.012,.012,M.steel));gs.lift.forEach((d,k)=>{d.scale.x=.55/.45;d.userData={x:2+(k?.83:-.83),to:2+(k?.275:-.275)};d.position.set(d.userData.x,.26,-2.76);d.visible=false})}else gs.lift=null;
+ const[Lx,Wx]=L.s,mesh=new THREE.Group;let f;if(L.P){const it=st.item,P0=L.P,ax={[P0.l]:V(1,0,0),[P0.sh]:V(0,0,1),[P0.v]:V(0,1,0)};f=furn(kindT(),it.w/100,it.h/100,it.d/100);f.quaternion.copy(quatOf(ax,RIG(ax)<0?P0.sh:null));f.position.y=it[P0.v]/200-.4}else{f=furn(L.t,Lx/100,.78,Wx/100);f.position.y=-.01}mesh.add(f);gsG.add(mesh);
+ const b=gs.body=K.add({shape:'box',size:[Lx/100,.6,Wx/100],pos:[L.at[0]/100,.4,-L.at[1]/100],rot:[0,PI/2,0],mesh,density:60,rest:.12,fric:.12,lin:2.4,ang:3.2,hit:true,tag:'sofa',ccd:true,parent:gsG});gs.objs.push(b);b.body.setEnabledTranslations(true,false,true,true);b.body.setEnabledRotations(false,true,false,true);
+ for(const q of L.box||[]){const s=q[2]/100,c=K.add({shape:'box',size:[s,.5,s],pos:[q[0]/100,.3,-q[1]/100],rot:[0,q[0],0],mesh:furn('box',s,.5,s),density:25,rest:.1,fric:.2,lin:5,ang:5,hit:true,tag:'carton',parent:gsG});c.body.setEnabledTranslations(true,false,true,true);c.body.setEnabledRotations(false,true,false,true);gs.objs.push(c)}
+ if(L.cat){const c=new THREE.Group,mm=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;c.add(o);return o};mm(new THREE.SphereGeometry(.17,24,16),FM.fur,0,.1,0).scale.set(1.15,.62,.85);mm(new THREE.SphereGeometry(.085,20,14),FM.fur,.15,.13,.06);for(const z of[.02,.1])mm(new THREE.ConeGeometry(.028,.05,4),FM.fur,.16,.215,z);mm(new THREE.TorusGeometry(.13,.024,8,20,2.6),FM.furW,-.03,.045,.05).rotation.x=PI/2;for(const z of[.035,.09])mm(new THREE.BoxGeometry(.004,.006,.026),FM.leg,.234,.135,z);gs.objs.push(K.add({shape:'cyl',size:[.16,.8],pos:[L.cat[0]/100,.4,-L.cat[1]/100],type:'fix',tag:'cat',rest:.3,fric:.1}));c.position.set(L.cat[0]/100,0,-L.cat[1]/100);gsG.add(c);gs.cat=c}
+ gameCam();for(const q of document.querySelectorAll('.lv button'))q.classList.toggle('on',+q.dataset.i===i);hud()}
+function gameCam(){if(!gs.B)return;place();const r0=view(),az=(r0.x1-r0.x0)>(r0.y1-r0.y0)*1.15?PI/2:0,B=gs.B,m=K.W>=860?.36:.16,L=gs.L,Q=boxPts(B[0]/100-m,B[2]/100+m,0,.3,-B[3]/100-m,-B[1]/100+m);if(L.P){const y=(st.item[L.P.v]||80)/100;Q.push(...boxPts((L.at[0]-L.s[1]/2)/100,(L.at[0]+L.s[1]/2)/100,0,y,-(L.at[1]+L.s[0]/2)/100,-(L.at[1]-L.s[0]/2)/100))}const q=fit(Q,az,1.18);if(gs.lt)gs.lt.rotation.z=az;cam.t.copy(q.t);cam.d=q.d;const n=dirOf(az,1.18);K.camera.position.copy(q.t).addScaledVector(n,q.d);K.camera.lookAt(q.t)}
+const hud=()=>{const L=gs.L;if(!L)return;$('#hud h1').textContent=`第 ${gs.i+1} 關　${L.n}`;$('#hud p').textContent=gs.run||gs.done?`${gs.t.toFixed(1)} 秒　撞牆 ${gs.hits} 次`:L.bad?'算出來搬不過去，不信可以試試':L.cat?'貓在睡覺，不要碰到牠':L.P?'手指放哪都行，拖著家具走':'手指放哪都行，拖著沙發走'};
+const best=()=>store.get('sofa-best',{})||{};
+function gameUI(B){const b=best();put(B,h('div',{class:'lv'},LV.map((L,i)=>h('button',{type:'button','data-i':i,class:i===gs.i?'on':'','aria-label':`第 ${i+1} 關 ${L.n}`,onclick:()=>{sfx.tap();loadLevel(i)}},String(i+1),h('small',{},b[i]?'★'.repeat(b[i][1]):L.mine?'你家':'')))),h('div',{class:'act',style:'margin-top:4px'},h('button',{type:'button',id:'again',onclick:()=>{sfx.tap();loadLevel(gs.i)}},'這關重來'),h('button',{type:'button',class:'sub',onclick:()=>{sfx.tap();go('result')}},'回去看結果')),h('p',{class:'tip',style:'margin-top:10px'},'拖沙發的一頭，它會轉。撞到牆會算一次。第 7 關用你在「轉角」填的尺寸。'))}
+let stopM=null;const tune=()=>{const A=['C5','E5','G5','A5','G5','E5','D5','G4'],BB=['C3','A2','F2','G2'],ch=[['E4','G4'],['E4','A4'],['F4','A4'],['D4','B4']];return music(104,(i,d)=>{const b=Math.floor(i/16)%4,k=i%16;if(k%8===0)playAt(d,'bass',BB[b],.55);if(k===6||k===14)playAt(d,'bass',BB[b].replace('2','3').replace('33','3'),.3);if(k%4===2)ch[b].forEach((n,j)=>playAt(d+j*.013,'mar',n,.2));if(k%4===0)playAt(d,'tick',.16);if([0,3,6,10,12].includes(k)&&Math.floor(i/64)%2===1||[0,6].includes(k))playAt(d,'mar',A[(i*5+b*3+(k>>1))%8],.3)})};
+function gameOn(){document.body.classList.add('game');sim.visible=false;gm.visible=true;noTags();drawTags();gs.on=true;K.paused=false;if(!stopM)stopM=tune();loadLevel(gs.i);requestAnimationFrame(gameCam)}
+function gameOff(){document.body.classList.remove('game');sim.visible=true;gm.visible=false;gs.on=false;K.paused=true;closePanel();if(stopM){stopM();stopM=null}place()}
+// 抓住離手指最近的那一點，之後手指走多少，那一點就想走多少（手指不會擋到沙發）
+const plane=(x,y)=>K.onPlane(x/K.W*2-1,1-y/K.H*2,'y',.6);
+function grab(x,y){if(!gs.on||gs.done||!gs.body)return;const p=plane(x,y);if(!p)return;const b=gs.body,L=gs.L.s,q=b.body.rotation(),o=b.body.translation(),yaw=2*Math.atan2(q.y,q.w),dx=p.x-o.x,dz=p.z-o.z,u=dx*Math.cos(yaw)-dz*Math.sin(yaw),w=dx*Math.sin(yaw)+dz*Math.cos(yaw);const a=V(clamp(u,-L[0]/200+.1,L[0]/200-.1),0,clamp(w,-L[1]/200+.1,L[1]/200-.1));const wp=anchor(a);gs.drag={a,p0:p,w0:wp,to:wp.clone()};gs.run=true;play('knock','C4',.4)}
+const anchor=a=>{const b=gs.body.body,q=b.rotation(),o=b.translation(),v=a.clone().applyQuaternion(tq.set(q.x,q.y,q.z,q.w));return v.add(V(o.x,o.y,o.z))};
+function pull(x,y){const d=gs.drag;if(!d)return;const p=plane(x,y);if(p)d.to.copy(d.w0).add(p).sub(d.p0)}
+const drop=()=>{gs.drag=null};
+K.onStep(dt=>{if(!gs.on||!gs.body)return;const b=gs.body.body,d=gs.drag;if(gs.run&&!gs.done)gs.t+=dt;gs.cool-=dt;if(d&&!gs.done){const w=anchor(d.a),v=b.velocityAtPoint?b.velocityAtPoint({x:w.x,y:w.y,z:w.z}):b.linvel(),m=b.mass();let fx=(d.to.x-w.x)*58-v.x*9,fz=(d.to.z-w.z)*58-v.z*9;const n=Math.hypot(fx,fz),mxf=17;if(n>mxf){fx*=mxf/n;fz*=mxf/n}b.applyImpulseAtPoint({x:fx*m*dt,y:0,z:fz*m*dt},{x:w.x,y:b.translation().y,z:w.z},true)}
+ if(!gs.done&&gs.run){const L=gs.L.s,G=gs.L.goal;let inn=true;for(const[u,w]of[[1,1],[1,-1],[-1,1],[-1,-1]]){const p=anchor(V(u*L[0]/200,0,w*L[1]/200)),x=p.x*100,y=-p.z*100;if(x<G[0]-1.5||x>G[2]+1.5||y<G[1]-1.5||y>G[3]+1.5){inn=false;break}}gs.okT=inn?gs.okT+dt:0;if(gs.okT>.35)win()}
+ if(gs.done){b.setLinvel({x:0,y:0,z:0},true);b.setAngvel({x:0,y:0,z:0},true)}});
+K.onHit((a,b,v)=>{if(!gs.on||gs.done||!gs.run)return;const s=a.tag==='sofa'?b:b.tag==='sofa'?a:null;if(!s)return;const p=gs.body.p1;if(s.tag==='carton'){if(v>.5)play('knock','G3',clamp(v/4,.2,.7));return}if(v<.55||gs.cool>0)return;gs.cool=.45;gs.hits++;play('thud',clamp(.35+v/5,.4,1));if(s.tag==='cat'){playAt(.05,'mar','A6',.5);playAt(.17,'mar','E6',.5);K.pop('喵！',[gs.L.cat[0]/100,.4,-gs.L.cat[1]/100],'#c8452c',30)}else K.pop('撞！',[p.x,.8,p.z],'#c22f1c',30);gs.shake=.25;hud()});
+function stars(){const L=gs.L;let s=3;if(gs.hits>1)s--;if(gs.hits>5)s--;if(gs.t>L.par[1])s--;else if(gs.t>L.par[0]&&gs.hits>0&&s===3)s=2;return Math.max(1,s)}
+function win(){gs.done=true;gs.drag=null;const s=stars(),b=best(),o=b[gs.i],t=Math.round(gs.t*10)/10;if(!demo&&(!o||s>o[1]||(s===o[1]&&t<o[0]))){b[gs.i]=[t,s];store.set('sofa-best',b)}sfx.ok();if(gs.L.lift){playAt(.6,'bell','E6',.6);playAt(.95,'bell','C6',.5)}gs.winT=0;gs.stars=s;hud();const q=document.querySelector(`.lv button[data-i="${gs.i}"] small`);if(q&&!demo)q.textContent='★'.repeat(best()[gs.i]?best()[gs.i][1]:s)}
+function gameFrame(dt){if(gs.done&&gs.winT!==undefined){gs.winT+=dt;if(gs.lift)gs.lift.forEach(d=>{d.visible=true;d.position.x=mix(d.userData.x,d.userData.to,ease(gs.winT/.9))});if(gs.winT>1.1&&!gs.shown){gs.shown=true;if(demo)toast('★'.repeat(gs.stars)+' 搬進去了',2,'#17774b');else{const nx=gs.i<LV.length-1;panel('搬進去了！',['★★★'.slice(0,gs.stars)+'☆☆☆'.slice(0,3-gs.stars),`${gs.t.toFixed(1)} 秒，撞牆 ${gs.hits} 次`],nx?'下一關':'再玩一次',()=>loadLevel(nx?gs.i+1:gs.i))}}}else gs.shown=false;
+ if(gs.run&&!gs.done){hud();const v=gs.body.body.linvel();gs.rub=(gs.rub||0)-dt;if(Math.hypot(v.x,v.z)>.35&&gs.rub<0){gs.rub=.12;play('rub',.2)}}
+ const d=gs.drag;hold.visible=rope.visible=fingerD.visible=!!d;if(d){const w=anchor(d.a);hold.position.set(w.x,.85,w.z);fingerD.position.set(d.to.x,.86,d.to.z);const l=Math.hypot(d.to.x-w.x,d.to.z-w.z);rope.visible=l>.12;rope.position.set((w.x+d.to.x)/2,.85,(w.z+d.to.z)/2);rope.scale.z=Math.max(.01,l-.1);rope.rotation.y=Math.atan2(d.to.x-w.x,d.to.z-w.z)}
+ if(gs.shake>0){gs.shake-=dt;const q=gs.shake*.1;K.camera.position.x=cam.t.x+Math.sin(gs.shake*90)*q}}
+/* ───── 手指 ───── */
+let orb=null;K.pointer({down(e){if(gs.on)grab(e.x,e.y);else orb={a:cam.ua,e:cam.ue}},move(e){if(gs.on)pull(e.x,e.y);else if(orb){cam.ua=clamp(orb.a-e.dx*.006,-1.4,1.4);cam.ue=clamp(orb.e+e.dy*.004,-.7,.6)}},up(){drop();orb=null}});
+K.onResize(()=>{if(gs.on)gameCam();else refit()});
+/* ───── 示範：45 秒，全部用真的按鈕和真的計算 ───── */
+const dot=document.createElement('div');dot.id='dot';document.body.append(dot);
+let demoStep=null;function demoRun(){const ct=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};const D={x:K.W*.7,y:K.H*.6,on:0};
+ const mv=(x,y,s)=>({mv:[x,y],s}),wait=s=>({s});const press=()=>{D.on=.3};
+ const into=el=>{const s=$('#sheet'),r=el.getBoundingClientRect(),q=s.getBoundingClientRect();if(r.bottom>q.bottom-6)s.scrollTop+=r.bottom-q.bottom+14;else if(r.top<q.top+4)s.scrollTop-=q.top-r.top+14};
+ function*tap(sel,s=.55){let el=$(sel);into(el);yield mv(...ct(el),s);press();el=$(sel);el&&el.click();yield wait(.15)}
+ function*slide(sel,to,s){let el=$(sel);into(el);const a=+el.value,pos=v=>{const r=el.getBoundingClientRect(),k=(v-el.min)/(el.max-el.min);return[r.left+13+(r.width-26)*k,r.top+r.height/2]};yield mv(...pos(a),.5);const n=Math.max(4,Math.round(s*20));for(let i=1;i<=n;i++){el=$(sel);el.value=Math.round(mix(a,to,i/n));el.dispatchEvent(new Event('input',{bubbles:true}));D.on=.2;[D.x,D.y]=pos(+el.value);yield wait(1/20)}el.dispatchEvent(new Event('change',{bubbles:true}))}
+ function*script(){yield wait(1);yield*tap('.kinds [data-k=sofa3]');yield wait(.5);yield*slide('#r-item-w',236,1.3);yield wait(.3);yield*tap('#nav [data-k=elevator]');yield wait(5.4);yield*tap('#nav [data-k=result]');now3.play=false;yield wait(1.3);yield*tap('[data-max=w]',.7);yield wait(7.6);
+  yield*tap('#nav [data-k=corner]',.5);yield wait(7);yield*tap('#nav [data-k=game]',.5);yield wait(.4);yield*tap('.lv [data-i="1"]',.4);yield wait(.2);yield*drive(DRIVE);yield wait(1.6);yield*tap('#nav [data-k=result]',.5);yield wait(1.2);now3.play=false;yield*slide('#scrub',Math.round(now3.A.pt*1000),1.6);while(true)yield wait(5)}
+ // 用真的拖曳函式：手指在畫面上走，沙發自己被拉著轉
+ function*drive(R){const px=p=>K.project([p[0]/100,.6,-p[1]/100]);const a=px(R.from);yield mv(...a,.35);grab(...a);let t=0;const T=R.path;for(let i=1;i<T.length;i++){const[p,q]=[T[i-1],T[i]];for(let k=0;k<q[2]*30;k++){const w=(k+1)/(q[2]*30),e=px([mix(p[0],q[0],w),mix(p[1],q[1],w)]);D.x=e[0];D.y=e[1];D.on=.2;pull(...e);if(gs.done)break;yield wait(1/30)}if(gs.done)break}drop()}
+ const it=script();let cur=it.next().value,tt=0,x0=D.x,y0=D.y;demoStep=dt=>{tt+=dt;for(let g=0;g<50&&cur;g++){if(cur.mv){const k=ease(clamp(tt/cur.s));D.x=mix(x0,cur.mv[0],k);D.y=mix(y0,cur.mv[1],k)}if(tt<cur.s-1e-6)break;tt-=cur.s;cur=it.next().value;x0=D.x;y0=D.y}D.on=Math.max(0,D.on-dt);D.idle=D.on>0||(cur&&cur.mv)?0:(D.idle||0)+dt;dot.style.opacity=clamp(2-D.idle*2.2);dot.style.transform=`translate(${D.x-22}px,${D.y-22}px) scale(${D.on>0?.72:1})`}}
+const DRIVE={from:[66,190],path:[[66,190],[66,300,.9],[52,400,1],[60,455,.8],[120,470,.9],[220,466,1.2],[330,458,1.4],[392,456,1.2],[400,456,1]]};
+/* ───── 開始 ───── */
+calcAll();build();sceneItem(st.item,kindT());$('#play').style.visibility='hidden';refit();
+K.onFrame((dt,t)=>{if(demoStep)demoStep(dt);uiFrame();if(gs.on)gameFrame(dt);else simFrame(dt,t)});
+if(demo)demoRun();
+K.run();
+</script><!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/will-the-sofa-fit/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/will-the-sofa-fit/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body></html>
