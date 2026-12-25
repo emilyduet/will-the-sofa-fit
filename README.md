@@ -6,6 +6,8 @@
 
 **直接用（手機、電腦都可以，不用下載、不用註冊）：https://emilyduet.github.io/will-the-sofa-fit/**
 
+影片：https://youtu.be/CS6cvnnIqRw
+
 ![搬得進去，但只剩 2 公分](media/fit.jpg)
 
 ## 怎麼用
